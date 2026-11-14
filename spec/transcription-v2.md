@@ -1,6 +1,6 @@
 # 本地说话者转写 v2
 
-日期：2026-11-11。状态：用户已批准方案，P1–P6 代码及自动验证已完成；P0 真实模型质量与性能验收待完成。用户已选择 Whisper + 本地独立说话者模型，并确认：新任务只保存 v2，已有稿件保留为 v1。详细开发方案见 [transcription-v2-development-plan.md](transcription-v2-development-plan.md)，实施证据见 [进度记录](../taskbase/tasks/transcription-v2-progress.md)，安装见 [操作文档](../taskbase/docs/transcription-v2.md)。
+编写日期：2026-11-11；状态更新：2026-11-15。P1–P6 代码及自动验证已完成，2026-11-14 已按用户授权提交并部署，线上真实任务验证通过；P0 自然多人质量与一小时性能验收仍待完成。用户已选择 Whisper + 本地独立说话者模型，并确认：新任务只保存 v2，已有稿件保留为 v1。详细开发方案见 [transcription-v2-development-plan.md](transcription-v2-development-plan.md)，实施证据见 [进度记录](../taskbase/tasks/transcription-v2-progress.md)，安装见 [操作文档](../taskbase/docs/transcription-v2.md)，发布证据见 [部署记录](../taskbase/docs/transcription-v2-deployment-20261114.md)。
 
 ## 目标与范围
 
@@ -60,7 +60,7 @@ if (version === 2 && !diarizer) throw new Error('v2 转写需要本地说话者�
 4. Worker 到 Runner 到服务端 API / Markdown / Chrome 阅读页以双人替身结果验证。
 5. 全套测试、类型检查、前端语法及真实浏览器检查通过。替身测试不能代表真实音频识别准确率；真实模型验收须单独记录，依赖授权不能伪造。
 
-始终保留用户未提交改动；不提交密钥、不自动接受第三方条款、不改变生产数据或重启正在处理任务的后台服务。Python 依赖隔离在专用虚拟环境，避免改坏现有 Whisper。
+始终保留用户未提交改动；不提交密钥、不自动接受第三方条款。生产变更须有用户授权，升级前暂停队列并等待在途任务结束，备份数据库和产物，再更新服务。2026-11-14 的授权部署及核验已记录。Python 依赖隔离在专用虚拟环境，避免改坏现有 Whisper。
 
 ## 官方依据
 

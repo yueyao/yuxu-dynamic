@@ -1,10 +1,10 @@
 # 转写 v2 实施记录
 
-方案：../../spec/transcription-v2-development-plan.md；用户于2026-11-11明确批准开发。保留原修复计划及用户其他未提交内容；新工作在feat/transcription-v2分支，不自动提交/部署。
+方案：[开发方案](../../spec/transcription-v2-development-plan.md)；用户于2026-11-11明确批准开发，后续明确要求提交并部署。最新状态（2026-11-15）：代码 `39078c7` 已推送至 `feat/transcription-v2`，服务端、全局 CLI 与 Mac Worker 已升级，线上真实任务及版本读取/下载验证通过。详见 [部署记录](../docs/transcription-v2-deployment-20261114.md)。保留用户其他未提交内容。
 
-Ruling: P0真实推理缺用户模型授权/音频，不能替用户接受条款；先实现可独立验证的存储、桥接、算法与完整流程，并准备基准工具；真实准确率/耗时维持未验收，生产启用受此门槛约束。
+初始安排：P0 缺模型授权/音频时先实现可独立验证的存储、桥接、算法与完整流程，不替用户接受条款。后续授权、权重和真实短样本验证均已完成；按用户后续要求已部署。P0 自然多人质量与一小时性能仍未完整验收，线上短样本成功不替代该验收。
 
-- [ ] P0 依赖与本机基准（授权/权重加载及510秒真实样本首测完成；速度未达预期，多人质量/整集验收未完成）
+- [ ] P0 依赖与本机基准（授权、权重、持久环境及510秒加速复测完成；自然多人质量/一小时整集验收未完成）
 - [x] P1 旧库迁移、版本存储与校验（含四进程并发迁移）
 - [x] P2 本地模型桥接与说话者对齐（替身验证；真实模型质量归P0）
 - [x] P3 Whisper词时间与分块合并（跨600秒及中英文空白）
@@ -12,7 +12,8 @@ Ruling: P0真实推理缺用户模型授权/音频，不能替用户接受条款
 - [x] P5 API/CLI/队列版本逻辑（v1升级、v2去重、历史准确记录）
 - [x] P6 页面/复制/导出/文档（Chrome检查通过）
 - [x] 全量自动验证与独立代码审查（真实质量/性能仍归P0）
-- [x] 用户批准后的MLX/MPS加速扩展、独立审查修复和510秒真实样本复测（未切换后台配置）
+- [x] 用户批准后的MLX/MPS加速扩展、独立审查修复和510秒真实样本复测
+- [x] 按后续授权提交、推送、部署服务端与 Mac Worker；138 秒线上真实任务和旧稿保留验证
 
 ## 2026-11-11 验证证据
 
@@ -52,7 +53,7 @@ Final: fixed 升级沿用旧音源/标题/节目 — `已完成v1升级使用当
 - 详情见`../docs/transcription-v2-benchmark-20261111.md`，本机稿件`/private/tmp/yuxun-tiancai-510-r_3z0c3t/run1.json.md`、报告`run1.json`、资源报告`run1.memory.txt`。自然多人标注及1小时整集仍待验收，不将短样本线性外推当作一小时实测。
 - 为定位开销，对原文件前60秒使用同pipeline的官方hook测量，保持默认参数，退出0；加载14.83秒、切分6.83秒、声纹提取113.34秒、聚类输出约0.1秒，纯推理120.51秒。主要慢点为CPU声纹提取；测量数据`profile60.json`/`profile60.log`。只做定位，没有更改产品代码、设备或生产配置。
 
-## 交付边界
+## 首测时的交付边界（已由后续加速与部署记录更新）
 
 安装、自检、离线准备、基准命令见 `../docs/transcription-v2.md`。授权、权重下载及离线加载已完成；尚缺双人/三人自然对话标注音频和整集1小时性能报告；不推测本机速度，不以合成测试代替质量验收。正式启用还需持久Python环境与可输出词时间戳的Whisper配置。保留分支及工作区，未提交、推送或部署。
 
@@ -69,3 +70,13 @@ Final: fixed 升级沿用旧音源/标题/节目 — `已完成v1升级使用当
 - 文本修正后第4次完整真实基准退出0：词时间ASR29.883秒、解析6.152秒、MPS分析58.400秒、v2阶段之和95.172秒；额外原版ASR24.944秒不计入v2。总基准墙钟120.43秒，RSS1,386,315,776字节（1.29GiB）。本轮与替身回归部分重合，不称为受控空闲基准。220段中198段主标签、22段未知，未标注自然多人参考，P0仍未完整验收。
 - 最终自动验证：Node24.19.0全量`node --test test/*.test.ts` **89/89**，无跳过；Python `python3 -m unittest discover -s test -p '*_test.py'` **8/8**；TypeScript `tsc --noEmit`、`node --check web/public/app.js`、`git diff --check`退出0。全量HTTP和资源统计测试获准使用本机回环及`/usr/bin/time`，仅临时数据库和替身模型；未访问生产。
 - 原始四次报告、RSS、最终稿和Node日志已复制到Git忽略目录`.data/benchmarks/transcription-v2-20261112/`，最终稿`tiancai-510-v2.md`；无音频入Git或上传。耗时和限制同步到`docs/transcription-v2-benchmark-20261111.md`与操作文档。未提交、推送、安装全局CLI、持久化pyannote环境或切换后台Worker。
+
+## 2026-11-14：授权提交、部署和生产验证
+
+- 代码提交 `39078c7bd0c4c016aa90733d5323eb98540030f6` 已推送 `feat/transcription-v2`，GitHub Actions [43591784931](https://github.com/yueyao/yuxu-dynamic/actions/runs/43591784931) 通过。
+- 服务端代码切至 `/opt/taskbase-release-39078c7`，迁移与任务 manifest 更新完成；API、Web、podcast-worker 均 active/running，最终核验时 NRestarts=0。迁移前的 284 份稿件按原字段 SHA-256 核验完全一致，均为 v1。
+- Mac 全局运行时与 CLI 已更新；pyannote 迁至持久环境，Worker 显式使用 MLX small / MPS / 离线固定 revision。doctor 通过，launchd Worker 运行。CLI 版本仍为 0.6.0，以运行时代码及 release marker 确认此次升级，不能只看版本号。
+- 通过 Web 队列提交一集 138 秒真实音频，任务 `8f55a373-6453-4282-beb9-65a3f47e6f13` succeeded、progress=100；创建至成功约 91.451 秒，队列 done，Web Runner 保存一份 v2，旧 v1 保留。
+- 默认阅读 v2、显式读取 v1、available_versions=[1,2]、两版 Markdown、单一任务产物及 SHA-256、Worker 在线、SQLite integrity_check 均通过。队列恢复 active=1/paused=0，无在途任务。详见部署记录。
+- 此次真实样本生成 61 段、1 个有标签的说话者、19 段未知；未作人工标注，不代表自然多人准确率达标。此前 1 项 failed 队列项为部署前记录，未作为本次任务失败。
+- 未批量重转旧稿；自然双人/三人质量和一小时整集性能仍待补充。

@@ -2,6 +2,8 @@
 
 v1 为历史原始转写稿；新任务默认 v2，在本机用 Whisper 转写、pyannote community-1 区分说话者。新任务只保存一份 v2，既有 v1 不覆盖、不自动批量重跑。Web 队列 Runner 决定稿件入库，CLI 提交不直接改变入库规则。
 
+2026-11-14 已按用户授权部署服务端、全局 CLI 和 Mac Worker，生产配置为 MLX Whisper small + pyannote MPS；138 秒真实音频端到端完成约 91.45 秒，原 v1 保留，新 v2 默认可读，两版下载通过。当前本机无需重新安装 CLI。环境、备份和验收边界见 [部署记录](transcription-v2-deployment-20261114.md)；下文保留新机器的安装说明。
+
 ## 安装独立环境
 
 community-1 是免费开放模型，在本机运行；不使用 pyannote 收费云服务。首次下载需要网络、免费的 Hugging Face 账号、模型条款授权和读取 Token。
@@ -17,7 +19,7 @@ python3.12 -m venv "$HOME/.local/share/yuxun/diarization-venv"
 
 桥接固定 `pyannote.audio==4.0.7`；pip freeze 记录实际 PyTorch/torchcodec 等版本。仍需要 ffmpeg/ffprobe，以及独立安装的 Whisper CLI。
 
-2026-11-11 在本机 M4 的临时隔离环境中，Python3.13.12、pyannote.audio4.0.7、torch2.15.0、torchaudio2.11.1、torchcodec0.17.0 已通过依赖导入、`pip check` 和16kHz WAV解码检查。用户完成Hugging Face授权后，community-1权重已下载，并通过在线准备和离线加载；revision为`3533c8cf8e369892e6b79ff1bf80f7b0286a54ee`。完整环境记录在 `/private/tmp/yuxun-diarization-packages.txt`；临时环境不作为后台Worker的持久配置。权重加载不代表自然对话识别质量已验收。
+2026-11-11 在本机 M4 的临时隔离环境中，Python3.13.12、pyannote.audio4.0.7、torch2.15.0、torchaudio2.11.1、torchcodec0.17.0 已通过依赖导入、`pip check` 和16kHz WAV解码检查。用户完成Hugging Face授权后，community-1权重已下载，并通过在线准备和离线加载；revision为`3533c8cf8e369892e6b79ff1bf80f7b0286a54ee`。完整环境记录在 `/private/tmp/yuxun-diarization-packages.txt`。2026-11-14 已迁至持久目录 `~/.local/share/yuxun/diarization-venv`，再次通过依赖与离线 MPS 加载检查，并由后台 Worker 完成真实任务。自然多人质量仍待独立验收。
 
 3. 在 Worker 配置文件 `~/.config/yuxun/worker.env` 增加以下配置。Python 必须用真实绝对路径，`.env` 文件内不展开 `$HOME` 或 `~`。
 
@@ -42,7 +44,7 @@ node --env-file="$HOME/.config/yuxun/worker.env" --input-type=module -e 'import 
 
 默认保持 CPU，可显式选择已在目标机器验证的 MPS/CUDA。2026-11-11 本机 M4 已通过 MPS 短样本和510秒真实音频推理，但自然多人质量与1小时性能验收仍待完成。v2 要求本地 Whisper；现有 FunASR/ElevenLabs Worker 配置会明确报错，不默默切换提供商。
 
-本机现有`worker.env`另指定了旧的`mlx-whisper-compat`。旧脚本忽略`--word_timestamps`，不能用于v2词级对齐；现在请求词时间戳却完全未返回时，会明确报错`ASR_WORD_TIMESTAMPS_REQUIRED`。标准Whisper CLI仍可使用；Apple Silicon可显式选择以下新增的项目内MLX桥接，不需要覆盖全局兼容脚本。
+本机升级前的`worker.env`指定了旧的`mlx-whisper-compat`。旧脚本忽略`--word_timestamps`，不能用于v2词级对齐；现在请求词时间戳却完全未返回时，会明确报错`ASR_WORD_TIMESTAMPS_REQUIRED`。2026-11-14 已将本机 Worker 切换至项目内 MLX 桥接。标准Whisper CLI仍可使用；Apple Silicon可显式选择以下新增的项目内MLX桥接，不需要覆盖全局兼容脚本。
 
 ## Apple Silicon：MLX + MPS 可选加速
 
@@ -69,7 +71,7 @@ export TRANSCRIPTION_DIARIZATION_DEVICE=mps
 
 同时配置前文的`TRANSCRIPTION_DIARIZATION_PYTHON`和模型revision。`TRANSCRIPTION_WHISPER_BACKEND`默认`cli`，仅支持`cli|mlx`；MLX模式忽略`TRANSCRIPTION_WHISPER_BIN`和CLI设备设置，固定使用Apple GPU。Worker配置文件使用相同变量，但Python必须写真实绝对路径。`doctor`在MLX模式检查指定Python及桥接依赖，不要求标准Whisper CLI存在；离线基准仍是验证模型和词时间戳的必要步骤。配置或设备错误会失败，不会静默降级到CPU或旧版稿件。
 
-此次验证只使用命令的进程环境，未自动修改在用Worker配置或重启服务；正式切换需先更新服务端和Worker到相同版本，再修改环境文件并在Worker空闲时重启。
+2026-11-11 至 12 日的加速基准只使用命令的进程环境。2026-11-14 已按用户后续授权，先升级服务端和任务 manifest，再更新全局运行时、持久 Python 环境与 Worker 配置，在 Worker 空闲时重启并完成线上核验。新机器仍应遵循此升级顺序。
 
 ## 验证本机耗时与质量
 
