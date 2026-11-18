@@ -7,3 +7,9 @@ taskbase/.data/
 taskbase/.deploy/
 taskbase/docs/screenshots/
 __pycache__/
+
+# 本地凭据不进入版本控制；示例文件仅使用占位符。
+.env
+.env.*
+!.env.example
+!.env.*.example

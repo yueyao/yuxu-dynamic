@@ -308,5 +308,8 @@ yuxun worker logs
 
 ## 9. 相关文档
 
+- [播客综合摘要与原文解读](podcast-analysis.md)：从当前转写稿手动生成，包含引用回看、历史、用量和独立 Worker 配置。
+- [解读验证记录](podcast-analysis-validation.md)：自动检查、浏览器与真实模型验收的边界。
+
 - [Yuxun CLI 使用文档](cli.md)
 - [Taskbase 使用文档索引](usage.md)

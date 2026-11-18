@@ -1,4 +1,5 @@
 import { pagination, cursorPagination } from './pagination.js';
+import { createAnalysisUI } from './analysis.js';
 
 (() => {
   'use strict';
@@ -30,14 +31,17 @@ import { pagination, cursorPagination } from './pagination.js';
 
   const routes = {
     overview: { title: '总览', subtitle: '平台与播客任务运行概况', render: renderOverview },
-    tasks: { title: '任务', subtitle: '转写任务与采集任务', render: renderTaskHub },
+    tasks: { title: '任务', subtitle: '转写、采集与解读任务', render: renderTaskHub },
     'tasks-all': { title: '全部任务', subtitle: '提交、执行、关闭与重试', render: renderTasks },
     apps: { title: '应用', subtitle: '任务定义与 Worker 凭据', render: renderApps },
     schedules: { title: '调度', subtitle: 'cron 调度、下次触发与运行历史', render: renderSchedules },
     'podcast-shows': { title: '内容库', subtitle: '订阅列表与候选节目', render: renderPodcastShows },
     episodes: { title: '单集库', subtitle: '单集库与转写列表', render: renderEpisodes },
     transcript: { title: '转写稿', subtitle: '在 Web 中阅读转写 Markdown', render: renderTranscript },
+    analysis: { title: '播客解读', subtitle: '综合摘要与基于原文的主题解读', render: () => analysisUI.render() },
   };
+  const analysisUI = createAnalysisUI({ el, clear, content, api, navigate, showModal, toast, actionButton,
+    setPageActions, fmtDateTime, taskTabs, table, showTokenModal });
 
   const STATUS_LABELS = {
     queued: '排队', running: '执行中', recovering: '恢复中', succeeded: '成功',
@@ -284,15 +288,25 @@ import { pagination, cursorPagination } from './pagination.js';
 
   // ---------- 弹窗 ----------
 
-  function showModal({ title, subtitle, body, actions = [], wide = false }) {
+  function showModal({ title, subtitle, body, actions = [], wide = false, accessible = false }) {
     const root = $('#modal-root');
     clear(root);
     root.hidden = false;
-    const onKey = (event) => { if (event.key === 'Escape') close(); };
+    const previousFocus = document.activeElement;
+    const onKey = (event) => {
+      if (event.key === 'Escape') close();
+      if (accessible && event.key === 'Tab') {
+        const focusable = [...root.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select, textarea, [tabindex="0"]')];
+        const first = focusable[0]; const last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
     const close = () => {
       root.hidden = true;
       clear(root);
       document.removeEventListener('keydown', onKey);
+      if (accessible && previousFocus?.isConnected) previousFocus.focus();
     };
     const actionNodes = actions.map((action) => el('button', {
       type: 'button', class: `btn ${action.class || ''}`, disabled: action.disabled,
@@ -303,7 +317,7 @@ import { pagination, cursorPagination } from './pagination.js';
         } else close();
       },
     }, action.label));
-    const modal = el('div', { class: `modal ${wide ? 'modal-wide' : ''}` },
+    const modal = el('div', { class: `modal ${wide ? 'modal-wide' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
       el('div', { class: 'modal-head' },
         el('div', {},
           el('h2', {}, title),
@@ -317,6 +331,7 @@ import { pagination, cursorPagination } from './pagination.js';
     }, modal);
     root.append(overlay);
     document.addEventListener('keydown', onKey);
+    if (accessible) modal.querySelector('button')?.focus();
     return close;
   }
 
@@ -371,6 +386,7 @@ import { pagination, cursorPagination } from './pagination.js';
   // ---------- 登录与路由 ----------
 
   function showLogin() {
+    analysisUI.stop();
     $('#app-view').hidden = true;
     $('#login-view').hidden = false;
     $('#login-password').value = '';
@@ -484,10 +500,13 @@ import { pagination, cursorPagination } from './pagination.js';
       el('button', {
         type: 'button', class: `tab ${active === 'collect' ? 'active' : ''}`,
         onClick: () => navigate('tasks?tab=collect'),
-      }, '采集任务'));
+      }, '采集任务'),
+      el('button', { type: 'button', class: `tab ${active === 'analysis' ? 'active' : ''}`,
+        onClick: () => navigate('tasks?tab=analysis') }, '解读任务'));
   }
 
   async function renderCurrent() {
+    analysisUI.stop();
     if (!state.me) return;
     if (state.queueTimer) { clearTimeout(state.queueTimer); state.queueTimer = null; }
     if (state.podcastTaskTimer) { clearTimeout(state.podcastTaskTimer); state.podcastTaskTimer = null; }
@@ -796,6 +815,7 @@ import { pagination, cursorPagination } from './pagination.js';
   // ---------- 任务页 ----------
 
   async function renderTaskHub() {
+    if (hashParams().get('tab') === 'analysis') return analysisUI.tasks();
     const tab = hashParams().get('tab') === 'collect' ? 'collect' : 'transcribe';
     if (tab === 'collect') return renderPodcastTasks();
     return renderTranscribeQueue();
@@ -2238,6 +2258,7 @@ import { pagination, cursorPagination } from './pagination.js';
     const copyText = v2 ? segments.map((s) => `[${time(s.start)} → ${time(s.end)}] ${speakerName(s.speaker_id)}\n${s.text}`).join('\n\n') : transcript.text;
     setPageActions(
       back,
+      transcript.transcript_id ? actionButton('摘要与解读', 'tasks', () => navigate(`analysis?transcript_id=${encodeURIComponent(transcript.transcript_id)}`)) : null,
       actionButton('下载 Markdown', 'download', () => {
         if (transcript.source === 'platform') {
           if (!transcript.artifact_id) { toast('该任务没有可下载产物', 'error'); return; }

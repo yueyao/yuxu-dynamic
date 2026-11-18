@@ -14,6 +14,7 @@ Taskbase 是一个**单用户、单服务器**的任务平台：
 - Podcast Worker 负责抓公开节目页并写入列表；当前不下载音频、不转录。
 - 转写 Runner 随 Web 服务常驻，管理顺序、平台任务关联与稿件入库补偿；远端转写 Worker 负责下载/ASR/结果回传。
 - 所有状态保存在同一个 SQLite 文件，产物保存在本地目录。
+- 解读使用独立 `podcast-analysis` App 与同机 Worker，读取冻结原稿；DeepSeek Key 仅在 Worker。Web 的 `AnalysisRunner` 在平台任务成功后发布领域正文，完整契约见[播客解读](podcast-analysis.md)。
 
 ## 2. 架构图
 
@@ -427,6 +428,8 @@ Web 与转写表：
 | `web_sessions` | 会话、CSRF 与可用 Owner Token；数据库和备份须按含凭据数据保护 |
 | `transcription_transcripts` | 已入库正文、时间段与产物关联 |
 | `transcription_queue` / `transcription_queue_state` | 队列顺序、任务关联、提交/入库阶段及启停状态 |
+| `analysis_snapshots` / `analysis_records` | 解读原稿快照、生成修订、质量状态与正文 |
+| `analysis_steps` / `analysis_calls` / `analysis_requests` | 可恢复步骤、调用预留/实际/未知用量与请求幂等映射 |
 
 ## 13. API 能力
 

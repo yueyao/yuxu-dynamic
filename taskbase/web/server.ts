@@ -18,6 +18,11 @@ import { renderTranscriptMarkdown } from '../src/transcription/markdown.ts';
 import { transcriptVersion, validateTranscript, type TranscriptVersion } from '../src/transcription/contract.ts';
 import { diagnosticMessage } from '../src/redact.ts';
 import { envValue } from '../src/env.ts';
+import { AnalysisStore } from '../src/analysis/store.ts';
+import { AnalysisRunner } from '../src/analysis/runner.ts';
+import { AnalysisError } from '../src/analysis/contract.ts';
+import { AnalysisApi } from './analysis-api.ts';
+import type { AnalysisConfig } from '../src/analysis/config.ts';
 
 const MAX_JSON_BYTES = 256 * 1024;
 const DEFAULT_PUBLIC_DIR = resolve(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -36,6 +41,7 @@ export type WebServerOptions = {
   transcriptApiToken?: string;
   platformOwnerUsername?: string;
   platformOwnerPassword?: string;
+  analysisConfig?: AnalysisConfig;
   requestLog?: (record: Record<string, unknown>) => void;
 };
 
@@ -165,6 +171,7 @@ export function createWebServer(options: WebServerOptions): Server {
   const store = new PodcastStore(options.dbPath);
   const transcriptionStore = new TranscriptionStore(options.dbPath);
   const transcriptionQueue = new TranscriptionQueueStore(options.dbPath);
+  const analysisStore = new AnalysisStore(options.dbPath);
   const transcriptApiToken = options.transcriptApiToken
     ?? envValue('YUXUN_TRANSCRIPT_API_TOKEN', 'TASKBASE_TRANSCRIPT_API_TOKEN', '') as string;
   let serviceToken: string | null = null;
@@ -223,6 +230,8 @@ export function createWebServer(options: WebServerOptions): Server {
     '/app.js': { file: 'app.js', type: 'text/javascript; charset=utf-8' },
     '/pagination.js': { file: 'pagination.js', type: 'text/javascript; charset=utf-8' },
     '/styles.css': { file: 'styles.css', type: 'text/css; charset=utf-8' },
+    '/analysis.js': { file: 'analysis.js', type: 'text/javascript; charset=utf-8' },
+    '/analysis.css': { file: 'analysis.css', type: 'text/css; charset=utf-8' },
   };
 
   function sessionFrom(request: IncomingMessage): Session | null {
@@ -375,6 +384,8 @@ export function createWebServer(options: WebServerOptions): Server {
       throw error;
     }
   };
+  const analysisRunner = new AnalysisRunner(analysisStore, queueRequest);
+  const analysisApi = new AnalysisApi({store:analysisStore,runner:analysisRunner,transcripts:transcriptionStore,podcasts:store,request:queueRequest,config:options.analysisConfig});
   const runner = new TranscriptionRunner(transcriptionQueue, transcriptionStore, queueRequest,
     (id) => store.resolveEpisodeId(id));
   const queueTick = () => runner.tick().catch((error) => console.error('队列推进失败', diagnosticMessage(error)));
@@ -517,7 +528,13 @@ export function createWebServer(options: WebServerOptions): Server {
         const session = requireSession(request);
         return sendJson(response, 200, { username: session.username, csrf_token: session.csrf });
       }
-
+      if (path.startsWith('/api/analysis/')) {
+        const session = requireSession(request);
+        if (method !== 'GET') requireCsrf(request, session);
+        const result = await analysisApi.handle(method, path, url, method === 'GET' ? {} : await readJson(request));
+        if (result.markdown !== undefined) return sendMarkdown(response, result.filename!, result.markdown);
+        return sendJson(response, result.status, result.json);
+      }
       const platformSuffix = getPathSuffix(path, '/api/platform');
       if (platformSuffix !== null) {
         const session = requireSession(request);
@@ -548,7 +565,7 @@ export function createWebServer(options: WebServerOptions): Server {
         response.destroy();
         return;
       }
-      if (error instanceof WebError || error instanceof PodcastError) {
+      if (error instanceof WebError || error instanceof PodcastError || error instanceof AnalysisError) {
         return sendJson(response, error.status, { error: { code: error.code, message: diagnosticMessage(error) } });
       }
       console.error(`[${requestId}]`, diagnosticMessage(error));
@@ -1064,10 +1081,14 @@ export function createWebServer(options: WebServerOptions): Server {
     for (const [remote, attempt] of loginAttempts) if (attempt.until <= now) loginAttempts.delete(remote);
   }, 10 * 60_000);
   cleanup.unref();
+  const analysisTimer = setInterval(() => { void analysisRunner.tick().catch(()=>{}); }, 2000);
+  analysisTimer.unref();
   const queueTimer = setInterval(() => { void queueTick(); }, 10_000);
   queueTimer.unref();
   server.on('close', () => {
     clearInterval(cleanup);
+    clearInterval(analysisTimer);
+    void analysisRunner.stop().then(() => analysisStore.close());
     clearInterval(queueTimer);
     clearTimeout(startupTimer);
     void runner.stop().then(() => {
