@@ -35,3 +35,8 @@ Final: additional fixed 平台短时离线时默认入口仍可阅读已保存�
 Live quality: needs_revision — 全文核对发现说话者碎片造成活动名不完整、疑似错字改写不一致、性别代词推断、个别语义判断缺少必要引用、短稿扩写偏长。真实功能成功不标内容验收全通过，不再追加收费调用。原始响应/生成稿/账本和审阅副本保留Git忽略目录；生产未部署，未修改。
 
 Live final verification: Node115/115、typecheck、diff check通过；独立Chrome生成/引用/默认旧稿/取消/任务列表和320～1440px通过。实际模型响应、导出及所有非忽略文件扫描未发现已配置密钥；测试目录600/700保护并排除Git。真实质量问题已在报告逐项列明，没有把模型自检成功作为人工通过。
+
+Deployment follow-up 2026-11-18～19：用户明确授权部署。功能4454343，HTTP兼容修复409cb94，当前/opt/taskbase指向/opt/taskbase-release-409cb94。只上传git archive，密钥经SSH stdin传输600环境文件；备份恢复和新增5张表迁移演练通过，原有表摘要不变。暂停/恢复队列，最终四个服务running且NRestarts=0，三App Worker在线，285份原稿摘要不变、integrity_check=ok、日志无密钥命中。
+Production canary：analysis-fd6775b9-53c1-45c2-9981-24ae05458f14，平台succeeded/业务review，61.233秒，11次请求，输入23460/输出12728，0未知用量，日期单价参考US$0.0223116。42引用及产物/下载摘要验证通过；内容待审不当作质量验收成功。
+Deployment verification：116/116 Node、typecheck/语法/diff、依赖审计0已知漏洞、本地Chrome及生产隧道Chrome阅读/待审/引用/390px/列表通过。HTTP randomUUID兼容回归RED→GREEN。详细记录见docs/podcast-analysis-deployment-20261118.md。本地提交未推GitHub；README/spec/tools预存内容保留。
+Deployment final browser：最终409cb94生产页面在非安全HTTP测试域名（通过SSH隧道）实测isSecureContext=false、无randomUUID时请求键合法，0控制台异常。直接公网浏览器被测试环境ERR_BLOCKED_BY_CLIENT拦截，未冒充该检查通过；公网curl健康200，登录及页面操作使用加密隧道。部署任务完成，内容状态待审仍如实保留。

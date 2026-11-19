@@ -74,6 +74,6 @@ DEEPSEEK_API_KEY=DeepSeekAPIKey
 
 自动测试使用可控 DeepSeek 替身和真实 SQLite/平台租约，不向外发送原文；验证流程、预算、引用、取消/恢复和安全接口。浏览器冒烟使用独立临时 Chrome、临时数据库和替身模型。运行 `npm test`、`npm run typecheck`、`npm run smoke:web`。
 
-2026-11-18 已按用户授权执行一次真实短稿测试及修复后复测，详见 [真实模型测试记录](podcast-analysis-live-test-20261118.md)。138 秒活动预告的复测流程成功，48.056 秒，实际报告输入 25543 / 输出 9571 token；人工内容检查仍需修改，不能视为可发布质量。多人分歧、跨块长稿、叙事与错字/无时间样本仍需分别验收；不能以替身测试或这一篇短稿代替。分析功能尚未部署生产。
+2026-11-18 已按用户授权执行一次真实短稿测试及修复后复测，详见 [真实模型测试记录](podcast-analysis-live-test-20261118.md)。138 秒活动预告的本地复测流程成功，48.056 秒，实际报告输入 25543 / 输出 9571 token；人工内容检查仍需修改，不能视为可发布质量。多人分歧、跨块长稿、叙事与错字/无时间样本仍需分别验收；不能以替身测试或这一篇短稿代替。功能随后按用户要求部署，当前运行版本与线上验证见[部署记录](podcast-analysis-deployment-20261118.md)；线上样本因内容疑点保存为待审。
 
 官方参考：[模型与价格](https://api-docs.deepseek.com/quick_start/pricing)、[Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion)、[JSON 输出](https://api-docs.deepseek.com/guides/json_mode)。
