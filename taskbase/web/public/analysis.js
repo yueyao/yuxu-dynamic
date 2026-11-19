@@ -1,6 +1,12 @@
 /** 解读阅读与任务管理。所有模型文字通过 textContent 插入。 */
 import { pagination } from './pagination.js';
 
+export function makeAnalysisRequestKey(cryptoApi = globalThis.crypto) {
+  if (typeof cryptoApi.randomUUID === 'function') return cryptoApi.randomUUID();
+  const bytes = cryptoApi.getRandomValues(new Uint8Array(16));
+  return 'analysis-' + Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 export function createAnalysisUI(ui) {
   const { el, clear, content, api, navigate, toast, actionButton: button,
     setPageActions, fmtDateTime, taskTabs, table, showTokenModal } = ui;
@@ -69,7 +75,7 @@ export function createAnalysisUI(ui) {
     // 响应丢失后同一意图继续用同一个请求键，直到服务端确认。
     const intent = `analysis-intent:${preflight.preflight_hash}:${force}:${parentId || ''}`;
     let key = sessionStorage.getItem(intent);
-    if (!key) { key = crypto.randomUUID(); sessionStorage.setItem(intent, key); }
+    if (!key) { key = makeAnalysisRequestKey(); sessionStorage.setItem(intent, key); }
     const close = showModal({ title: force ? '生成新的解读修订' : '生成综合摘要与解读',
       subtitle: `基于原稿 v${preflight.source.version} · ${preflight.source.characters.toLocaleString()} 字符`,
       body: [el('p', {}, preflight.provider), el('p', {}, preflight.model_version),
