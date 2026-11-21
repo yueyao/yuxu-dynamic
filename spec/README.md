@@ -1,0 +1,51 @@
+# 规格与架构决策入口
+
+当前阶段：**20 项方向及 F01–F03 均已确认，进入模块规格细化**。已确定单 SQLite、Git 原文入口与分域暂停；本次遵循 `spec-driven-development`，沿用本仓库现有 `spec/`，不另建平行规格系统。
+
+## 正式存放位置与代码版本
+
+本组必要文档正式保存在 `/Users/dynamic/Documents/GitHub/yuxu-dynamic`，后续从这里维护和查阅；临时 worktree 不作为文档归档入口。2026-11-21 从 `feat/unified-workbench` 的 `87de5eb` 文档状态迁入，包含全部 Q01–Q20 与 F01–F03 答复。
+
+迁入时本 checkout 的源码仍在 `feat/podcast-analysis`（`27bcc0b`）；统一实现和已审查代码为同一 Git 仓库内的 `feat/unified-workbench` / `bd97b8b`。本次只迁文档，没有切换分支或迁入源码。文档中的 `apps/server/`、`modules/secondbrain/`、`packages/workbench-ui/` 及根 pnpm 命令描述统一实现版本，不能据此在旧源码 checkout 运行。
+
+未出现在当前 checkout 的源码/模块文档以 `bd97b8b:<仓库相对路径>` 标注，可直接从本仓库查看：
+
+```bash
+git show bd97b8b:modules/secondbrain/docs/DOMAIN.md
+git show bd97b8b:modules/secondbrain/docs/SYNC.md
+git show bd97b8b:apps/server/src/config.ts
+```
+
+审查快照原样保留，其中的临时路径是历史证据；当前需求以本目录的答复与决策记录为准。
+
+## 当前文档分工
+
+| 文档 | 状态与用途 |
+|---|---|
+| [能力划分](../CAPABILITY-MAP.md) | 按用户方向更新；稳定模块 ID、职责和依赖的技术解释 |
+| [20 项用户答复](architecture-alignment.md) | Q01–Q20 全部记录，保留 Q18/Q19 改写原文与 F01–F03 |
+| [架构决定与实现差距](architecture-decisions.md) | D01–D20 已确认方向及解释；明确单实例数据库、CLI 收窄和维护语义 |
+| [实现事实与验证基线](../docs/architecture-baseline.md) | 描述 `bd97b8b` 实际情况，不自动等同目标架构 |
+| [五轴审查快照](../docs/reviews/review-yuxun-unified-five-axis-2026-11-21-001.md) | 原报告逐字节保留；R1–R10 / S1 是发现，不是已修复或批准的技术方案 |
+| [审查到验收条件的映射](../docs/review-traceability.md) | 将问题映射到已选方向，具体行为边界/参数仍待规格审阅 |
+| [原融合实施范围](../docs/unified-workbench-plan.md) | 首轮实现的历史计划；不作为下一阶段批准依据 |
+| [实现与部署进展](../docs/implementation-progress.md) | 追加记录，区分“测试通过”“已部署供检查”“用户验收” |
+| [UI 路由与交互](../docs/ui-route-map.md) | 首轮实现的路由、共享展示和行为契约 |
+| [迁移与回滚](../docs/unified-deployment.md) | 操作参考及已知限制，不自动授权部署或后台开启 |
+
+## 原业务规格保留
+
+- [Taskbase 已确认业务范围](taskbase-current-spec.md)：保留其日期、需求 ID 和维护者决定；其中旧多进程拓扑、工作目录与版本是历史事实。
+- [转写 v2](transcription-v2.md) / [开发方案](transcription-v2-development-plan.md)：业务质量与兼容约束继续追溯。
+- [播客解读规格](podcast-analysis-functional-spec.md)：原稿、引用、质量及成本约束。
+- 知识模块领域文档（`bd97b8b:modules/secondbrain/docs/DOMAIN.md`） / ADR 0012（`bd97b8b:modules/secondbrain/docs/adr/0012-unified-host.md`）：导入模块的原边界和当时组合决定。
+
+旧文档中“不恢复归档 apps/packages”指历史废弃平台；不禁止本轮已实现的 `apps/server/` 组合层与 `packages/workbench-ui/`。发现冲突时标明日期和适用范围，不覆盖旧业务批准记录。
+
+## 下一次规格如何产生
+
+1. 已收到并记录 Q01–Q20 与 F01–F03；保留原答复及日期，无需重复选择。技术规格继续明确接口、存储资源注入和事务边界，未定参数不能当成用户已选值。
+2. 根据确认的模块边界，在本目录分别编写 `SPEC-<module-id>.md`，包含目标、命令、结构、风格示例、测试、Always/Ask First/Never、可验证成功条件和未决问题。
+3. 模块规格由用户审阅后再进入 Plan → Tasks → Implement；现有实现不免除新架构变更的确认。
+
+20 项回答不是代码变更或生产迁移；本轮尚未生成完整模块 SPEC 或下一阶段修复任务。用户 Q20 已授权在确认范围内自动修复/测试，不逐项重新请求许可；改变架构、数据边界和上线仍给出具体方案确认。用户此前对实现、停机、启动的授权仍对其原范围有效；本次问题不追溯撤销这些授权，也不扩展它们。
