@@ -80,3 +80,8 @@ Secondbrain snapshot: 64b2ca1bcd000f63f794e55172b671750772c8b8
 
 - `feat/unified-workbench` 的 `bd91eb4` 实现 R1–R10 和 S1。分批核对修复及回归场景见[审查追踪](review-traceability.md)。根 `pnpm check` 通过 574 项，隔离 Chrome 冒烟和独立 CLI 打包通过。
 - 新根 CI 已配置，尚待 GitHub Actions 实际运行。生产服务、Mac CLI 和 launchd 尚未升级。单 SQLite 迁移与真实 Mac ASR 分域暂停仍待各自规格与验收。
+
+## 2026-11-23 五项非阻断改进
+
+- 统一实现分支 `0728506` 完成原文及备份校验隔离、UTF-8 解码、统一配置和版本读取、宿主职责拆分。根 `pnpm check` 通过 577 项，隔离 Chrome 冒烟通过；合成环境心跳数据见[审查追踪](review-traceability.md#非阻断改进验证)。
+- GitHub Actions 实际运行、生产切换与真实 Mac ASR 验收仍待执行。
