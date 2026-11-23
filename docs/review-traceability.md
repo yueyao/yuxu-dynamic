@@ -1,24 +1,44 @@
 # 审查发现与候选验收条件
 
-状态：**已按用户答复更新验收方向，具体条款待规格审阅，尚未实施或验收**。基线 `bd97b8b`；来源是 [2026-11-21 五轴审查](reviews/review-yuxun-unified-five-axis-2026-11-21-001.md)。原报告固定保留，不在其中逐条改写“已修复”；后续闭环在本表记录提交和验证证据。
+状态：**R1–R10、S1 的本地修复已提交，生产待部署；R8 等待 GitHub Actions 实际运行。** 审查基线 `bd97b8b`，本地修复 `bd91eb4`。原始 [2026-11-21 五轴审查](reviews/review-yuxun-unified-five-axis-2026-11-21-001.md) 保持原文。
 
-这些是行为验收候选，不规定修复实现顺序；目标依据 [Q01–Q20](../spec/architecture-alignment.md) 与 [D01–D20](../spec/architecture-decisions.md)，能力归属见 [能力图](../CAPABILITY-MAP.md)。每项均为 open，无修复提交。
+候选行为依据 [Q01–Q20](../spec/architecture-alignment.md) 与 [D01–D20](../spec/architecture-decisions.md)，能力归属见 [能力图](../CAPABILITY-MAP.md)。
 
 | 审查 ID | 归属能力（提案） | 候选可验证行为 | 关联问题 | 状态 |
 |---|---|---|---|---|
-| R1 | unified-host / secondbrain | 可恢复 Worker 故障有限自动重试，耗尽后暂停故障模块并提示，其余模块继续；不重复循环，停止可取消重试 | Q03、Q16 | open |
-| R2 | unified-host / taskbase | 无心跳的过期租约仍被回收，不使排空无故等完整个超时期限；正常 Worker 在排空期仍可心跳/完成；停止新领取不破坏回收 | Q15–Q17 | open |
-| R3 | secondbrain / unified-host | vault 更新、raw 同步失败时，索引仍反映已成功落盘的 vault；删除内容不留幽灵条目；各仓错误分别可见 | Q06–Q07 | open |
-| R4 | secondbrain / unified-host | 控制命令不被模型/Git 长任务挡住；暂停应答和标记延迟有上限，知识当前任务完成后停，审核提交完成或安全回滚后停 | Q15–Q16、F03 | open |
-| R5 | cli-worker | 仅配对凭据可完成 Worker 连通性诊断；Owner 登录另一个地址不改变默认 Worker 诊断目标；不伪装授权失败为健康 | Q08、Q12–Q14 | open |
-| R6 | cli-worker | 同目标并发安装只允许一次激活；失败回滚不删除其他安装结果；旧运行时/配置/模型完整保留 | Q08、Q13、Q20 | open |
-| R7 | taskbase / unified-host | 状态展示 scheduler/runner/worker 与任务来源；维护模式禁止新自动任务，手工任务能执行完成，已有租约正确收尾 | Q15、Q17 | open |
-| R8 | deployment | 宿主、两域、UI、CLI、根锁文件变更均触发适用根级检查；嵌套 workflow 不作为覆盖证据 | Q20 | open |
-| R9 | cli-worker / deployment | doctor 子进程 HOME、数据、配置、迁移源全指向 fixture；禁止在真实用户目录创建测试产物 | Q20 | open |
-| R10 | secondbrain / workbench-ui | 若保留独立入口，声明的静态资源与导航全部可用；若取消，明确迁移契约与替代命令 | Q03、Q08–Q09；独立开发入口去留仍需明确 | open |
-| S1 | secondbrain / unified-host | GET 不改变审核决定；原自动驳回规则迁入明确控制的流程；非 GET 写入经过认证与 CSRF | Q12、Q17 | open |
+| R1 | unified-host / secondbrain | 可恢复 Worker 故障有限自动重试，耗尽后暂停故障模块并提示，其余模块继续；不重复循环，停止可取消重试 | Q03、Q16 | 本地已验证 |
+| R2 | unified-host / taskbase | 无心跳的过期租约仍被回收，不使排空无故等完整个超时期限；正常 Worker 在排空期仍可心跳/完成；停止新领取不破坏回收 | Q15–Q17 | 本地已验证 |
+| R3 | secondbrain / unified-host | vault 更新、raw 同步失败时，索引仍反映已成功落盘的 vault；删除内容不留幽灵条目；各仓错误分别可见 | Q06–Q07 | 本地已验证 |
+| R4 | secondbrain / unified-host | 控制命令不被模型/Git 长任务挡住；暂停应答和标记延迟有上限，知识当前任务完成后停，审核提交完成或安全回滚后停 | Q15–Q16、F03 | 本地已验证 |
+| R5 | cli-worker | 仅配对凭据可完成 Worker 连通性诊断；Owner 登录另一个地址不改变默认 Worker 诊断目标；不伪装授权失败为健康 | Q08、Q12–Q14 | 本地已验证 |
+| R6 | cli-worker | 同目标并发安装只允许一次激活；失败回滚不删除其他安装结果；旧运行时/配置/模型完整保留 | Q08、Q13、Q20 | 本地已验证 |
+| R7 | taskbase / unified-host | 状态展示 scheduler/runner/worker 与任务来源；维护模式禁止新自动任务，手工任务能执行完成，已有租约正确收尾 | Q15、Q17 | 本地已验证 |
+| R8 | deployment | 宿主、两域、UI、CLI、根锁文件变更均触发适用根级检查；嵌套 workflow 不作为覆盖证据 | Q20 | 已配置，待 CI |
+| R9 | cli-worker / deployment | doctor 子进程 HOME、数据、配置、迁移源全指向 fixture；禁止在真实用户目录创建测试产物 | Q20 | 本地已验证 |
+| R10 | secondbrain / workbench-ui | 若保留独立入口，声明的静态资源与导航全部可用；若取消，明确迁移契约与替代命令 | Q03、Q08–Q09；保留本机独立演示 | 本地已验证 |
+| S1 | secondbrain / unified-host | GET 不改变审核决定；原自动驳回规则迁入明确控制的流程；非 GET 写入经过认证与 CSRF | Q12、Q17 | 本地已验证 |
 
 不能只断言“接口返回 200”：R1/R2 要覆盖故障/租约时间边界，R3 要检查实际索引，R6 要实测并发交错，S1 要比较请求前后持久状态。保留旧业务规则和两域表/仓储接口边界。Q05/F01 已选择单 SQLite 文件，但尚未执行迁移；不能把同库误解为同一业务模型。
+
+## 2026-11-23 修复验证
+
+统一实现分支提交 `bd91eb4`。Node 24 的根 `pnpm check` 通过，Taskbase 137 项、Secondbrain 421 项、宿主集成 16 项。隔离 Chrome 冒烟覆盖 390、1024、1440 像素。独立 CLI 可在工作区之外打包并运行。
+
+| 审查 ID | 本地证据与限制 |
+|---|---|
+| R1 | 瞬时故障后恢复且没有重叠循环；持续故障按上限停止重试，宿主仍可响应。 |
+| R2 | 存活 Worker 可心跳和完成；离线租约到期后在停机期限内回收。 |
+| R3 | 临时双 Git 仓库中 raw 拉取失败，vault 成功快进，索引替换已删除节点。 |
+| R4 | Git hook 尚未放行时，已认证的暂停请求返回 303 并落盘；Worker 完成当前文章后停。 |
+| R5 | 真实宿主验证仅配对可诊断，Owner 登录到另一地址时仍诊断配对地址，错误凭据返回 401。 |
+| R6 | 真实文件系统中另一个 Node 进程通过别名竞争同一安装时被拒绝，失败安装恢复旧运行时。 |
+| R7 | 到期调度未触发；手工提交及手工运行计划都由 Worker 完成，来源显示为手工。 |
+| R8 | 根 workflow 配置为 push / pull_request 运行，锁定 Node 24 与 pnpm，执行根检查、浏览器冒烟与独立 CLI 校验；GitHub Actions 尚无本次运行记录。 |
+| R9 | 集成测试给诊断子进程传入临时 HOME、数据目录、配置和迁移路径。 |
+| R10 | 保留本机独立演示；HTTP 测试验证四个共享资源和独立导航。 |
+| S1 | 审核 GET 前后草稿状态及审核记录不变；显式清理写入一次，统一入口拒绝缺少 CSRF 的 POST。 |
+
+维护模式由启动配置控制。知识 Worker 默认重试间隔为 1 秒、5 秒和 30 秒。新版 Worker 诊断依赖新版服务端提供的 `GET /v1/worker/status`。单 SQLite 迁移、真实 Mac ASR 暂停及已存分段恢复属于单独验收。
 
 ## 非阻断改进候选
 

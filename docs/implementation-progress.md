@@ -75,3 +75,8 @@ Secondbrain snapshot: 64b2ca1bcd000f63f794e55172b671750772c8b8
 - At the user's request, the necessary unified-project specifications, decisions, review evidence, implementation baseline and deployment references now live in `/Users/dynamic/Documents/GitHub/yuxu-dynamic`. Source documentation state: `87de5eb`.
 - This is a documentation-only transfer to the existing `feat/podcast-analysis` checkout. Existing README additions and `spec/tools/` are preserved. Unified source, dependencies, generated assets and temporary test files are not transferred; code references use Git revisions when absent from this checkout.
 - The temporary worktree remains an implementation workspace, not the authoritative documentation location. Future documentation updates start from `spec/README.md` in the permanent repository.
+
+## 2026-11-23 五轴审查修复
+
+- `feat/unified-workbench` 的 `bd91eb4` 实现 R1–R10 和 S1。分批核对修复及回归场景见[审查追踪](review-traceability.md)。根 `pnpm check` 通过 574 项，隔离 Chrome 冒烟和独立 CLI 打包通过。
+- 新根 CI 已配置，尚待 GitHub Actions 实际运行。生产服务、Mac CLI 和 launchd 尚未升级。单 SQLite 迁移与真实 Mac ASR 分域暂停仍待各自规格与验收。
