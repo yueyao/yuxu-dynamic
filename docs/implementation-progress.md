@@ -85,3 +85,15 @@ Secondbrain snapshot: 64b2ca1bcd000f63f794e55172b671750772c8b8
 
 - 统一实现分支 `0728506` 完成原文及备份校验隔离、UTF-8 解码、统一配置和版本读取、宿主职责拆分。根 `pnpm check` 通过 577 项，隔离 Chrome 冒烟通过；合成环境心跳数据见[审查追踪](review-traceability.md#非阻断改进验证)。
 - GitHub Actions 实际运行、生产切换与真实 Mac ASR 验收仍待执行。
+
+## 2026-11-24 F01–F03 实施
+
+- `feat/unified-workbench` 的 `5e7af4b` 加入离线单 SQLite 迁移、Git raw 端到端验收和 Mac ASR 暂停与检查点恢复。Git 用例覆盖重复扫描、审核后搜索和 raw 拉取失败。Mac 用例使用合成 Worker。
+- 当时的根 `pnpm check` 通过 581 项，浏览器冒烟通过。此记录为 11 月 24 日验证结果。
+
+## 2026-11-28 生产迁移与上线
+
+- 发布 `d26aa0c`，由 `bd97b8b` 切换到 `/opt/yuxun/releases/d26aa0c`。发布前发现原迁移工具缺少播客、转写、解读和 Web 会话表初始化。修复后用生产快照演练迁移和启动，保留任务事件自增序号。Taskbase 137 项、Secondbrain 422 项、宿主集成 22 项通过。常规全量运行中部分 Secondbrain 用例超时，降低并发后 422 项全部通过，超时设置保持原值。
+- 短暂停写后备份双库、产物、vault/raw、运维状态和部署配置。迁入 Taskbase 27 张表、16,736 行，Secondbrain 9 张表、14,332 行。统一库 `/var/lib/taskbase/unified/yuxun.sqlite` 通过完整性和外键检查。备份及迁移报告在服务器 `/var/lib/yuxun-cutover.L5zFmd`。原库文件保留。
+- 服务进程确认两域连接使用同一 SQLite 文件。Owner 原凭据、播客列表、转写队列、Mac 暂停状态和知识页面验证通过。公网 `/health` 和 `/readyz` 返回 200，复查时系统服务无自动重启、近五分钟无告警。
+- 沿用原服务开机启动策略、自动后台开关和 nginx 入口。可信 HTTPS、真实 Mac ASR 及 CLI/launchd 升级、GitHub Actions 和切换后反向迁移演练仍待完成。操作和回滚边界见 [统一服务迁移与回滚](unified-deployment.md)。

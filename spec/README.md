@@ -2,6 +2,8 @@
 
 当前阶段：**20 项方向及 F01–F03 均已确认，进入模块规格细化**。已确定单 SQLite、Git 原文入口与分域暂停；本次遵循 `spec-driven-development`，沿用本仓库现有 `spec/`，不另建平行规格系统。
 
+2026-11-28，统一服务已升级至 `d26aa0c` 并切换为单 SQLite。当前部署、验收和剩余事项见 [实施进展](../docs/implementation-progress.md#2026-11-28-生产迁移与上线)。
+
 ## 正式存放位置与代码版本
 
 本组必要文档正式保存在 `/Users/dynamic/Documents/GitHub/yuxu-dynamic`，后续从这里维护和查阅；临时 worktree 不作为文档归档入口。2026-11-21 从 `feat/unified-workbench` 的 `87de5eb` 文档状态迁入，包含全部 Q01–Q20 与 F01–F03 答复。
