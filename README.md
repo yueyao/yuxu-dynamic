@@ -2,16 +2,26 @@
 
 当前有效工程：[Taskbase / Yuxun CLI](taskbase/README.md)。
 
+**使用线上工作台，从 [Yuxun 统一服务使用指南](docs/usage.md) 开始。** 包含入口、常用操作、Mac Worker、排查和运维链接。
+
+[知识实践 · 30 天试用](docs/practice/README.md) 可在本机记录判断、回顾依据和追踪实际结果。
+
 ## 目录
 
 ```text
 taskbase/   任务平台、播客应用、Web、CLI、Mac Worker
+docs/       统一服务使用与运维文档
 spec/       需求文档
 ```
 
 ## 文档
 
+- [Mac 菜单栏客户端与小互订阅开发方案（待评审）](spec/mac-menubar-development-plan.md)
+- [Yuxun 个人信息中心开发方案](spec/continuous-research-plan.md)
 - [当前项目规范与验收审查（范围已确认）](spec/taskbase-current-spec.md)
+- [播客原文 AI 解析方案](spec/podcast-analysis-solution.md)
+- [播客原文整理分析格式要求](spec/podcast-analysis-format.md)
+- [播客原文整理生成提示词](spec/podcast-analysis-prompt.md)
 - [Yuxun Web 使用文档](taskbase/docs/web.md)
 - [Yuxun CLI 使用文档](taskbase/docs/cli.md)
 - [Taskbase 文档导航](taskbase/docs/usage.md)

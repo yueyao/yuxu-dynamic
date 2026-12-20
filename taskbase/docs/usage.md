@@ -1,5 +1,7 @@
 # Taskbase 文档导航
 
+线上统一工作台的入口、播客与知识操作、Mac Worker 和排查方式集中在 [Yuxun 统一服务使用指南](../../docs/usage.md)。本页保留 Taskbase 模块的详细资料。
+
 更新：2026-11-09
 
 Taskbase 的 Web 服务和 CLI 是两套独立客户端，文档分开维护。

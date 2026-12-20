@@ -1,5 +1,7 @@
 # Yuxun CLI 使用文档
 
+线上统一服务的 CLI 检查、暂停语义与上线状态见 [Yuxun 统一服务使用指南](../../docs/usage.md#暂停恢复与-mac-worker)。本页的安装命令适用于当前 `taskbase/` 源码。统一实现的发布包从 `release/unified-20261128` 等对应版本的仓库根目录打包，使用根级 `pnpm cli:pack`。服务器升级后，Mac CLI 和 launchd 需单独升级。
+
 更新：2026-11-10
 命令名：`yuxun`
 定位：管理远端 Taskbase，并控制 Mac 上的转写 Worker。

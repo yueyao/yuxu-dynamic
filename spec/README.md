@@ -2,7 +2,7 @@
 
 当前阶段：**20 项方向及 F01–F03 均已确认，进入模块规格细化**。已确定单 SQLite、Git 原文入口与分域暂停；本次遵循 `spec-driven-development`，沿用本仓库现有 `spec/`，不另建平行规格系统。
 
-2026-11-28，统一服务已升级至 `d26aa0c` 并切换为单 SQLite。当前部署、验收和剩余事项见 [实施进展](../docs/implementation-progress.md#2026-11-28-生产迁移与上线)。
+2026-11-28，统一服务已升级至 `d26aa0c` 并切换为单 SQLite。日常操作见 [统一服务使用指南](../docs/usage.md)，部署、验收和剩余事项见 [实施进展](../docs/implementation-progress.md#2026-11-28-生产迁移与上线)。
 
 ## 正式存放位置与代码版本
 
@@ -34,6 +34,12 @@ git show bd97b8b:apps/server/src/config.ts
 | [实现与部署进展](../docs/implementation-progress.md) | 追加记录，区分“测试通过”“已部署供检查”“用户验收” |
 | [UI 路由与交互](../docs/ui-route-map.md) | 首轮实现的路由、共享展示和行为契约 |
 | [迁移与回滚](../docs/unified-deployment.md) | 操作参考及已知限制，不自动授权部署或后台开启 |
+
+## 待评审的下一阶段提案
+
+[Mac 菜单栏客户端与小互订阅开发方案](mac-menubar-development-plan.md) 包含 [Electron 与 Tauri 2 + Rust 评估](mac-menubar-development-plan.md#框架评估)、M0–M7 任务、数据契约、验收和回滚计划。首版建议用 Electron，客户端尚未开发。
+
+[Yuxun 个人信息中心开发方案](continuous-research-plan.md) 分三个版本交付持续更新、每日简报和专题复用。T1–T4 已有独立开发版，真实来源、生产推送与上线仍待确认。
 
 ## 原业务规格保留
 
