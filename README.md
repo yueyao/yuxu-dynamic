@@ -2,6 +2,8 @@
 
 当前有效工程：[Taskbase / Yuxun CLI](taskbase/README.md)。
 
+参与开发请先读[贡献指南](CONTRIBUTING.md)，了解本地启动、测试与提交约定。
+
 **使用线上工作台，从 [Yuxun 统一服务使用指南](docs/usage.md) 开始。** 包含入口、常用操作、Mac Worker、排查和运维链接。
 
 [知识实践 · 30 天试用](docs/practice/README.md) 可在本机记录判断、回顾依据和追踪实际结果。
