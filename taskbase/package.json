@@ -29,7 +29,8 @@
     "mac:uninstall": "node scripts/mac-agent.ts uninstall",
     "install:global": "node scripts/install-global.ts",
     "yuxun": "node src/cli.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "worker:analysis": "node --env-file-if-exists=.env.analysis.local src/analysis/worker.ts"
   },
   "dependencies": {
     "fast-xml-parser": "^5.12.0"

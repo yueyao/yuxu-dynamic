@@ -1,5 +1,7 @@
 # Yuxun CLI 使用文档
 
+线上统一服务的 CLI 检查、暂停语义与上线状态见 [Yuxun 统一服务使用指南](../../docs/usage.md#暂停恢复与-mac-worker)。本页的安装命令适用于当前 `taskbase/` 源码。统一实现的发布包从 `release/unified-20261128` 等对应版本的仓库根目录打包，使用根级 `pnpm cli:pack`。服务器升级后，Mac CLI 和 launchd 需单独升级。
+
 更新：2026-11-10
 命令名：`yuxun`
 定位：管理远端 Taskbase，并控制 Mac 上的转写 Worker。
@@ -376,7 +378,13 @@ Mac Agent 路径/Node 还支持 `YUXUN_MAC_AGENT_DIR`、`YUXUN_LEGACY_AGENT_DIR`
 | `TRANSCRIPTION_PROVIDER` | `whisper` / `funasr` / `elevenlabs` |
 | `TRANSCRIPTION_WHISPER_MODEL` | 默认 `small` |
 | `TRANSCRIPTION_CHUNK_SECONDS` | 默认 600 |
+| `TRANSCRIPTION_DIARIZATION_PYTHON` | v2专用Python绝对路径，必须安装pyannote 4.x |
+| `TRANSCRIPTION_DIARIZATION_OFFLINE` | 权重缓存完整后设置1，离线分析 |
 | `TRANSCRIPTION_ALLOW_INSECURE_HTTP` | 仅本地测试 |
+
+后续转写默认v2（带说话者）；旧稿保留v1。新增依赖、模型授权、配置与本机计时见 [转写v2](transcription-v2.md)。全局安装需重新执行`npm run install:global`，Worker空闲后重启。
+
+Apple Silicon可选`TRANSCRIPTION_WHISPER_BACKEND=mlx`、`TRANSCRIPTION_MLX_PYTHON=<独立Python绝对路径>`和`TRANSCRIPTION_DIARIZATION_DEVICE=mps`；默认仍为CLI/CPU。MLX模式的`worker doctor`检查MLX依赖，真实词时间戳和耗时需运行本机基准验证，详见同一操作文档。
 | `FUNASR_BASE_URL` / `FUNASR_API_TOKEN` | FunASR |
 | `ELEVENLABS_API_KEY` | ElevenLabs |
 
