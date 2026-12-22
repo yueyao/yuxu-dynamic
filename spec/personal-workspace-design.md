@@ -344,7 +344,6 @@ V1 的主要成本是本机磁盘、首次索引时间和维护时间。B 额外
 
 ### 依据与适用范围
 
-- [个人工作流原答复](personal-workspace.md)、[产品规划 v0.1](personal-workspace-plan.md)、[执行计划](../tasks/plan.md)、[验收清单](../tasks/todo.md)。
+- [个人工作流原答复](personal-workspace.md)、[执行计划](../tasks/plan.md)、[验收清单](../tasks/todo.md)。
 - WorkBuddy《个人知识工作流 · 整体方案分层说明书》v1，2026-12-21。采纳五层、文件接入、索引可重建、可替换界面与独立备份；保留既有 Git 及手动提交习惯。
-- [统一服务架构决定](architecture-decisions.md)、[线上迁移与运维](../docs/unified-deployment.md)、[当前工作台使用指南](../docs/usage.md)、[菜单栏方案](mac-menubar-development-plan.md)。
 - 本文描述目标设计。新接口、桌面主窗口、独立本地服务和远程扩展均未以本稿实施。现有架构决策继续有效，未核查生产服务实时配置。
