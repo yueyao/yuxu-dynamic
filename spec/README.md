@@ -37,7 +37,11 @@ git show bd97b8b:apps/server/src/config.ts
 
 ## 待评审的下一阶段提案
 
-[Mac 菜单栏客户端与小互订阅开发方案](mac-menubar-development-plan.md) 包含 [Electron 与 Tauri 2 + Rust 评估](mac-menubar-development-plan.md#框架评估)、M0–M7 任务、数据契约、验收和回滚计划。首版建议用 Electron，客户端尚未开发。
+[个人数字工作空间 · 总体设计 v0.2](personal-workspace-design.md) 整合五层架构、本地与远程 Server、数据契约和恢复方案。[离线交互评审版](personal-workspace-design.html) 可在浏览器中切换运行场景，填写 S1–S9 并导出评审意见。两份文件对应同一版设计。
+
+[个人数字工作空间 · 完整规划与评审](personal-workspace-plan.md) 根据 [PW01–PW18 逐题答复](personal-workspace.md) 提出 Mac 端资料检索、人工归档和工具集成方案。首版范围与数据权限待评审，现有工作台及架构决定保持不变。
+
+[Mac 菜单栏客户端与小互订阅开发方案](mac-menubar-development-plan.md) 包含 [Electron 与 Tauri 2 + Rust 评估](mac-menubar-development-plan.md#框架评估)、M0–M7 任务、数据契约、验收和回滚计划。独立开发工作区已有 Electron 0.1.0 本机试用版，原方案保留撰写时的状态。
 
 [Yuxun 个人信息中心开发方案](continuous-research-plan.md) 分三个版本交付持续更新、每日简报和专题复用。T1–T4 已有独立开发版，真实来源、生产推送与上线仍待确认。
 
