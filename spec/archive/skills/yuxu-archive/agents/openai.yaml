@@ -1,0 +1,4 @@
+interface:
+  display_name: "予栩知识存档"
+  short_description: "按九个本地分区整理资料，按四类知识条目生成草稿、迁移预案和只读报告"
+  default_prompt: "使用 $yuxu-archive 整理我提供的材料，先给出归档建议和可核对的 Markdown 草稿。"

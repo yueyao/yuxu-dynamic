@@ -1,0 +1,4 @@
+query,trigram_match,literal_match
+知,0,3
+知识,0,3
+个人知识工作流,3,3

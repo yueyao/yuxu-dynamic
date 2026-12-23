@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "予栩存档条目 1.0",
+  "type": "object",
+  "required": ["id", "title", "kind", "created_at"],
+  "additionalProperties": false,
+  "$defs": {
+    "text": {"type": "string", "pattern": "^(?=.*\\S)[^\\r\\n]+$"},
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "words": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+  },
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+    "title": {"$ref": "#/$defs/text"},
+    "kind": {"enum": ["note", "record", "source", "topic"]},
+    "created_at": {"$ref": "#/$defs/date"},
+    "updated_at": {"$ref": "#/$defs/date"},
+    "event_date": {"$ref": "#/$defs/date"},
+    "source_type": {"enum": ["article", "book", "podcast", "course", "newsletter", "file", "ai", "other"]},
+    "origin": {"$ref": "#/$defs/text"},
+    "url": {"type": "string", "pattern": "^https?://[^/?#\\s@]+(?:[/?#][^\\s]*)?$", "format": "uri"},
+    "accessed_at": {"$ref": "#/$defs/date"},
+    "published_at": {"$ref": "#/$defs/date"},
+    "tags": {"$ref": "#/$defs/words", "items": {"pattern": "^[^#]"}},
+    "aliases": {"$ref": "#/$defs/words"},
+    "extensions": {"type": "object", "additionalProperties": {"type": "object"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "record"}}}, "then": {"required": ["event_date"]}},
+    {"if": {"properties": {"kind": {"const": "source"}}}, "then": {"required": ["source_type", "origin"]}}
+  ]
+}
