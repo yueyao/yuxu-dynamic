@@ -1,0 +1,26 @@
+﻿id,group,name,recommendation,enabled,owner,url,why,discovery,checked_at,parse_result,unique_ids,latest_published,feed_fields,bytes,note
+xiaohu,AI 工具与开发,小互 AI,建议首批,false,feed-watch,https://xiaohu.ai/rss.xml,从中文更新发现线索，保留前回到首发页,已有采集器,2026-12-24T09:22:51+08:00,ok,835,2026-12-23T08:00:00+08:00,summary|title_only,598823,
+openai-news,AI 工具与开发,OpenAI News,建议首批,false,feed-watch,https://openai.com/news/rss.xml,产品发布、模型变更与技术报告,公开订阅地址试读,2026-12-24T09:22:53+08:00,ok,1489,2026-12-23T08:00:00+08:00,summary|title_only,917993,唯一 ID 少于有链接记录数，检查同 ID 多版本。
+github-log,AI 工具与开发,GitHub Changelog,建议首批,false,feed-watch,https://github.blog/changelog/feed/,跟踪 API、工具和弃用公告,公开订阅地址试读,2026-12-24T09:22:52+08:00,ok,10,2026-12-24T02:35:45+08:00,full,45298,
+obs-log,知识管理,Obsidian Changelog,建议首批,false,feed-watch,https://obsidian.md/changelog.xml,版本兼容、同步及编辑器变更,官网声明,2026-12-24T09:22:53+08:00,ok,514,,full,1219868,发布日期未解析，按首次发现排序，旧条目单列。
+feng,中文播客,枫言枫语,建议首批,false,taskbase,https://justinyan.me/feed/podcast,开发者工具、知识工作流与产品访谈,Apple Podcasts 目录,2026-12-24T09:30:54+08:00,ok,180,2026-12-13T04:24:40+08:00,full,1406520,
+arxiv-ai,AI 工具与开发,arXiv cs.AI,备选,false,feed-watch,https://rss.arxiv.org/rss/cs.AI,只跟踪明确问题的预印本，标注未评审,公开订阅地址试读,2026-12-24T09:23:52+08:00,ok,492,2026-12-23T13:00:00+08:00,summary,1065695,量大，先限定主题，预印本单列。
+cloudflare,AI 工具与开发,Cloudflare Blog,备选,false,feed-watch,https://blog.cloudflare.com/rss/,基础设施故障复盘与运行经验,公开订阅地址试读,2026-12-24T09:22:54+08:00,ok,20,2026-12-24T04:11:04+08:00,full,366862,
+github-blog,AI 工具与开发,GitHub Blog,备选,false,feed-watch,https://github.blog/feed/,工程复盘与工作流实践,公开订阅地址试读,2026-12-24T09:22:52+08:00,ok,10,2026-12-23T00:00:00+08:00,full,223060,
+google-research,AI 工具与开发,Google Research,备选,false,feed-watch,https://research.google/blog/rss/,工程论文与研究原始出处,公开订阅地址试读,2026-12-24T09:23:51+08:00,ok,100,2026-12-23T23:21:10+08:00,summary|title_only,78482,
+hf-blog,AI 工具与开发,Hugging Face Blog,备选,false,feed-watch,https://huggingface.co/blog/feed.xml,模型、数据集与可复现实验,公开订阅地址试读,2026-12-24T09:22:53+08:00,ok,100,2026-12-22T02:12:39+08:00,title_only,31414,仅标题，不生成观点摘要。
+ruanyifeng,AI 工具与开发,阮一峰的网络日志,备选,false,feed-watch,https://www.ruanyifeng.com/blog/atom.xml,用科技爱好者周刊发现一手技术来源,公开订阅地址试读,2026-12-24T09:24:06+08:00,ok,3,2026-12-18T08:12:18+08:00,full,71103,
+swyx,AI 工具与开发,Latent Space,备选,false,feed-watch,https://www.latent.space/feed,工程深度访谈，按文章或节目分流,公开订阅地址试读,2026-12-24T09:24:24+08:00,ok,20,2026-12-23T23:00:00+08:00,full,1087593,包含多种内容，避免和单集重复计入。
+ai-alchemy,中文播客,AI炼金术,备选,false,taskbase,https://www.ximalaya.com/album/74194808.xml,AI 产品与工具实测访谈,Apple Podcasts 目录,2026-12-24T09:30:36+08:00,ok,154,2026-12-16T08:19:56+08:00,summary|title_only,2071099,
+kernel,中文播客,内核恐慌,备选,false,taskbase,https://pan.icu/feed,开发者观点与工具讨论,公开订阅地址试读,2026-12-24T09:26:53+08:00,ok,72,2025-07-07T08:00:00+08:00,summary,277838,最新可识别单集较早，作为历史资料候选。
+pythonhunter,中文播客,捕蛇者说,备选,false,taskbase,https://pythonhunter.org/episodes/feed.xml,Python 实践和开发者访谈,公开订阅地址试读,2026-12-24T09:26:45+08:00,ok,67,2026-06-16T05:43:19+08:00,full,717852,开发主题贴合，更新频率待观察。
+sv101,中文播客,硅谷101,备选,false,taskbase,https://feeds.fireside.fm/sv101/rss,AI 行业与技术趋势访谈,Apple Podcasts 目录,2026-12-24T09:30:40+08:00,ok,275,2026-12-21T07:00:00+08:00,full,4059337,接近通用采集器 4 MiB 上限，交给播客模块复核。
+wenhua,中文播客,文化有限,备选,false,taskbase,https://s1.proxy.wavpub.com/weknownothing.xml,书籍讨论和主题阅读线索,项目播客来源表,2026-12-24T09:26:42+08:00,ok,374,2026-12-22T07:00:00+08:00,summary|title_only,2070525,
+ness,知识管理,Ness Labs,备选,false,feed-watch,https://nesslabs.com/feed,学习与个人实验方法,公开订阅地址试读,2026-12-24T09:22:55+08:00,ok,10,2026-12-20T23:47:41+08:00,full,172528,
+obsidian,知识管理,Obsidian Blog,备选,false,feed-watch,https://obsidian.md/feed.xml,开放格式、长期存档与链接实践,官网声明,2026-12-24T09:23:49+08:00,ok,43,,full,209388,使用官网声明的 /feed.xml，旧地址 /blog/rss.xml 返回 404。发布日期未解析。
+sspai,知识管理,少数派,备选,false,feed-watch,https://sspai.com/feed,中文工具体验，作为实践线索,公开订阅地址试读,2026-12-24T09:22:53+08:00,ok,10,2026-12-23T17:31:30+08:00,summary,5828,
+simon,AI 工具与开发,Simon Willison,待复核,false,feed-watch,https://simonwillison.net/atom/entries/,工具实测与使用限制,公开订阅地址试读,2026-12-24T09:24:13+08:00,failed,,,,,两条 Atom 地址本次均解析不完整，换网络或时段复核。
+hardhacker,中文播客,硬地骇客,待复核,false,taskbase,https://feed.xyzfm.space/byhkljlbep9j,独立开发者、AI 工具实践,Apple Podcasts 目录,2026-12-24T09:32:50+08:00,failed,,,,,响应未能解析为订阅 XML。核对栏目官网与网络环境。
+huzuohuyou,中文播客,忽左忽右,待复核,false,taskbase,https://feed.xyzfm.space/cv4bkgpuglwp,专题访谈，仅关注单集线索,项目播客来源表,2026-12-24T09:22:55+08:00,failed,,,,,响应未能解析为订阅 XML。核对栏目官网与网络环境。
+shengdong,中文播客,声东击西,待复核,false,taskbase,https://feeds.fireside.fm/shengdongjixi/rss,栏目与单集元数据交给播客生产线,项目播客来源表,2026-12-24T09:22:56+08:00,failed,,,,,超过通用采集器 4 MiB 上限，交给播客模块复核。
+zhixing,中文播客,知行小酒馆,待复核,false,taskbase,https://feed.xyzfm.space/j8yp8gxkmgqr,从单集发现案例，仅记录节目元数据,项目播客来源表,2026-12-24T09:23:48+08:00,failed,,,,,响应未能解析为订阅 XML。核对栏目官网与网络环境。

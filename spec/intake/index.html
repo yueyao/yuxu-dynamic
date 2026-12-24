@@ -1,0 +1,404 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>予栩 · 信息源获取方案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#183631;font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main,header{max-width:1136px;margin:auto;padding:0 30px}header,nav,.tools,.line,.actions,.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line{justify-content:space-between}header{padding-block:22px}header b{font-size:18px}small,.sub{color:#5a7069;font-size:13px}a{color:#066857;text-underline-offset:4px}nav a{text-decoration:none;padding:7px 14px;color:#3c534d;border-radius:7px;font-weight:500}nav a.sel,.primary{color:white;background:#135d4e;border-color:#135d4e}
+.hero{background:#123f38;color:#fff;border-radius:18px;padding:32px 35px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px}.hero small{color:#acd9be;letter-spacing:1px}.hero h1{font-size:34px;margin:6px 0;line-height:1.4}.hero p{margin:0;color:#d0e3dc}.meter{gap:26px}.meter strong{font:500 36px/1.4 Georgia,serif;color:#e3f5bb}.meter span{display:block;font-size:13px;color:#d2e6da}
+button,input,select,textarea{font:inherit;color:inherit;padding:8px 13px;border:1px solid #ced9d1;border-radius:8px;background:white;max-width:100%}button,select,label{cursor:pointer}button:hover,nav a:hover{box-shadow:0 0 0 2px #8dbfa8}input[type=checkbox]{width:17px;height:17px;accent-color:#146451;vertical-align:middle}h2{font-size:23px;margin:27px 0 10px}h3{font-size:18px;margin:9px 0}p{margin:7px 0 14px}button,select,.tools input{font-size:14px}.tools{margin:18px 0 10px}.tools input{flex:1;min-width:135px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 18px}.card,article,.box{background:white;border:1px solid #dce3dc;border-radius:13px;padding:19px;overflow-wrap:anywhere}.card{display:flex;flex-direction:column}.card.pick{border-color:#60a18a;box-shadow:inset 0 3px #378b71}.card .end{margin-top:auto;border-top:1px solid #ecf0ea;padding-top:10px}.card h3{font-size:19px}.tag{padding:3px 8px;background:#e4f3e9;color:#12604c;font-size:12px;border-radius:5px}.warn{background:#ffefd8;color:#884313}.note{color:#8b5418;font-size:13px}.small{font-size:13px}.bar .actions{margin:0}.bar{position:sticky;top:8px;box-shadow:0 2px 20px #15282314;background:#fff;border:1px solid #cfdbd3;padding:8px 16px;margin:10px 0;border-radius:12px}footer{margin:26px 0;color:#597164;font-size:13px}article{padding:28px 44px;line-height:1.95}article h1{margin:0 0 6px;font-size:29px}article h2{border-top:1px solid #dce3dc;padding-top:20px}pre{padding:15px;background:#f2f6f1;border-radius:9px;overflow:auto;line-height:1.7;font-size:14px}table{border-collapse:collapse;font-size:14px;width:100%;min-width:550px}th,td{padding:11px 12px;border:1px solid #dae6de;text-align:left;vertical-align:top}th{background:#eaf2ea}td:first-child{width:20%;font-weight:600}.scroll{overflow:auto;margin:15px 0}li{margin:8px 0}.box{margin:14px 0;padding:24px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.step{border-left:3px solid #afd3b7;padding-left:15px}.step b{display:block}.actions{margin:12px 0}textarea{width:100%}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}article{padding:22px}.steps{grid-template-columns:1fr}}@media(max-width:590px){header,main{padding:14px}.hero{padding:22px}.hero h1{font-size:26px}header{gap:6px;padding-bottom:0}.grid{grid-template-columns:1fr}nav{gap:2px;font-size:14px}nav a{padding:6px 8px}.meter{gap:20px}.meter strong{font-size:27px}.tools input{flex:1 1 100%}article,.box{padding:16px}.bar{position:static}article h1{font-size:23px}.tools{gap:5px}h2{font-size:21px}.tools select{padding:8px}.card{padding:16px}}
+</style>
+<header><b>予栩　<small>信息源获取　/　评审稿 0.1</small></b><nav><a href="#pool">信息源</a><a href="#plan">获取方案</a><a href="#demo">收件箱演练</a><a href="#tech">部署验收</a></nav></header>
+<main>
+<section id="pool">
+<div class="hero"><div><small>2026.12.24　/　本机试读快照</small><h1>先选来源，再决定每天读什么</h1><p>AI 工具与开发　·　知识管理　·　中文播客</p></div><div class="meter"><div><strong>25</strong><span>候选来源</span></div><div><strong>20</strong><span>解析通过</span></div><div><strong>5</strong><span>待复核</span></div></div></div>
+<div class="steps"><div class="step"><b>01　Server 持续采集</b>文章与播客分开处理，保存版本</div><div class="step"><b>02　Mac 每天筛选</b>先读五条，确认后才进入知识库</div><div class="step"><b>03　每周维护来源</b>发现新源，复核换址和暂停建议</div></div>
+<h2>选择首批试用来源</h2>
+<p class="sub">预选五项仅供评审。勾选不会订阅，刷新会恢复初选。网址链接由你主动打开。<a href="#plan">查看两周计划</a></p>
+<div class="tools"><input id="search" type="search" aria-label="搜索来源" placeholder="搜索名称、网址或用途"><select id="group" aria-label="选择方向"><option value="">全部方向</option><option>AI 工具与开发</option><option>知识管理</option><option>中文播客</option></select><select id="filter" aria-label="筛选状态"><option value="">全部状态</option><option>建议首批</option><option>备选</option><option>待复核</option><option>已选</option></select><button id="clear">清除筛选</button></div>
+<div class="line sub"><span id="total"></span><span>条目数按本次可识别的唯一 ID 计算，与今日新增数无关。</span></div>
+<div class="bar line"><strong id="selected" aria-live="polite"></strong><div class="actions"><button id="reset">恢复首选</button><button class="primary" id="save">导出评审单</button></div></div>
+<div id="cards" class="grid"></div>
+</section>
+<article id="plan" hidden><h1>予栩信息源获取方案</h1>
+<p>2026-12-24 · v0.1 评审稿 · 对接 YX-S0-01 和 YX-S0-02 v1.0</p>
+<p><strong>建议启用 C1 方案的隔离试点。</strong> 让 Server 在 Mac 休眠时继续收集获准的公开更新。Mac 负责把新内容和手头的工作对照，决定哪些值得保存。每周再用一次短评审，发现新来源、修复旧链接、暂停低价值订阅。</p>
+<p><a href="#pool">离线评审页</a> · <a href="sources.csv">信息源清单</a> · <a href="review.csv">每周维护表</a> · <a href="#tech">技术交接与演练记录</a></p>
+<h2>01　先从五个来源试起</h2>
+<p>先跟踪三个问题。哪些 AI 工具变化值得调整开发流程？哪些知识管理方法能让旧笔记更好找？哪些中文访谈提供了能验证的实践经验？以下为建议名单，所有来源均未在本方案中启用。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>首批候选</th>
+<th>主要用途</th>
+<th>第二批可选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 工具与开发</td>
+<td>小互 AI、OpenAI News、GitHub Changelog</td>
+<td>小互发现线索，官方更新核对功能、限制和日期</td>
+<td>GitHub Blog、Google Research、Hugging Face Blog</td>
+</tr>
+<tr>
+<td>知识管理</td>
+<td>Obsidian Changelog</td>
+<td>只关注影响本地 Markdown、链接、附件和同步的变更</td>
+<td>Obsidian Blog、Ness Labs、少数派</td>
+</tr>
+<tr>
+<td>中文播客</td>
+<td>枫言枫语</td>
+<td>先看节目简介和章节，再挑一集深入听</td>
+<td>AI炼金术、硅谷101、文化有限</td>
+</tr>
+</tbody>
+</table></div>
+<p>本次保留 25 个候选，20 个能在本机通过现有采集器解析，5 个待复核。AI 工具与开发 10/11、知识管理 4/4、中文播客 6/10。清单记录检查时间、实际地址、发现方式、可读字段和异常。<strong>解析成功只证明这次能读到条目</strong>，长期稳定性、服务器网络、保存范围和实际价值都需试用。播客还需通过节目库的单集识别验收。</p>
+<p>先用小互跑通一条，再启用另外四个。已由 Mac 定时采集的源，完成交接前仍在 Mac 采集。首批组合和频率均为建议值，可在离线页改选并下载评审单。</p>
+<h2>02　每天读内容，每周选来源</h2>
+<p><strong>每天五分钟。</strong> 打开「今日更新」先看上次成功时间、漏采风险、同步进度。首屏最多五条，每源最多两条。先列与已有收藏相关的修订，再列命中关注问题的原始发布与实践案例，同一件事并排展开出处。三方向有命中时各留一个位置。不足五条就留空，全部候选始终可查。以首次收到时间划分上海自然日，另显原始发表时间，晚到内容标明补收。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>看见什么</th>
+<th>你的选择</th>
+<th>系统应如何处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小互和官方提到同一功能</td>
+<td>打开原文，保留官方说明</td>
+<td>保留两条出处，分组展示。证据不足时只提示可能相关</td>
+</tr>
+<tr>
+<td>一条修订影响旧笔记</td>
+<td>查看差异，起草更正</td>
+<td>并排显示旧版和新版，保留旧引用与个人判断，确认后沿用知识条目 UUID</td>
+</tr>
+<tr>
+<td>播客有值得听的章节</td>
+<td>稍后听、记录时间码</td>
+<td>先存节目与单集定位。仅选中后再单独决定下载、转写或分析</td>
+</tr>
+<tr>
+<td>只有标题或链接失效</td>
+<td>待核实、忽略</td>
+<td>不据此生成内容结论。忽略只对该版本生效，可撤销</td>
+</tr>
+<tr>
+<td>有价值的文章</td>
+<td>保留、补一句理由</td>
+<td>在本机生成来源卡草稿，检查通过并确认另存后才标为已采纳</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每周十五分钟。</strong> 看「建议新增」「地址变更」「需修复」「可暂停」四栏。最多展示三个最有理由新增的源，每次给一条实际样例、原始出处、与已有来源的重复情况和建议频率。候选可以拒绝、延后或加入观察期。禁用、已读、忽略互相独立。</p>
+<p>例如对“这次升级是否影响笔记链接”感兴趣时，先查发布说明，再查已有笔记和本地测试。发布说明可建 source，试验决定写 record。下次能复用的迁移方法才写 note。一个月后仍可按原文、版本或决定找回依据。</p>
+<h2>03　信息源本身怎样持续更新</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>怎么发现</th>
+<th>如何验证和维护</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方产品、开源项目</td>
+<td>从常读报道的原始链接找到官网、变更日志、项目 Releases</td>
+<td>优先官网声明的 RSS/Atom，核对发布主体与最近三条。无订阅时先登记手动回访</td>
+</tr>
+<tr>
+<td>知识管理作者、通讯</td>
+<td>手动添加主页、导入已选 OPML 或收藏链接，查看已保留文章引用的作者</td>
+<td>有独立观点和可复用方法才试。私有通讯与带令牌的订阅留本机</td>
+</tr>
+<tr>
+<td>中文播客</td>
+<td>按栏目名查 Apple Podcasts 目录，结合节目官网与嘉宾推荐</td>
+<td>核对制作方、节目名、最近单集和音频标识，去掉镜像。只把公开 feed 交给播客模块</td>
+</tr>
+<tr>
+<td>新线索</td>
+<td>Server 每周从已许可公开条目的原始出处及公开目录找候选。Mac 在本机统计手动收藏和反复引用的网站</td>
+<td>同一站点两周内由两条独立线索指向可提名。来源稀缺时允许手工直提。个人阅读记录不回传</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>新源处理顺序</strong>　发现 → 验证 → 等待选择 → 观察 14 天 → 保留、降频或暂停。发现只登记线索，自动探测限预先允许的公开站点和目录。新域名先人工审核。一次试读只留必要元数据。确认保存权限、目标环境、负责的采集器和检查频率后才进入定时任务。连续重复推荐的已拒绝源保留原因，默认 30 天内不再提名。</p>
+<p><strong>地址变更</strong>　每周检查失效链接和官网发现标记。保留旧网址、发现依据和最近成功版本。对比站点、发布者和重叠条目，确认是同一来源才沿用 source_id。换域、栏目转手、ID 大改均待审，不能自动跟随到新发布者。变更先试读，再切换，可回到原配置。此次 Obsidian Blog 的 /blog/rss.xml 返回 404，官网声明的 /feed.xml 能读取 43 个唯一条目，已在候选表中更新。</p>
+<p><strong>判断价值</strong>　查看近两周新增、打开、保留、真正引用到决定的例子，以及重复和错误。高频来源连续两周有大量更新却没被使用时建议降频。低频深度播客按最近几期判断。没有新文章、来源失联、未读、没有价值必须分开。用 <a href="review.csv">review.csv</a> 记录决定及复查日，个人使用记录只留 Mac。</p>
+<h2>04　Server 与 Mac 的职责</h2>
+<pre><code class="language-text">                  经过确认的公开来源
+              ↙                       ↘
+   feed-watch · 文章和更新         Taskbase · 播客单集
+      独立 raw 版本记录               节目库与单集 ID
+              ↘                       ↙
+       统一 Server · 来源状态、候选批次、只读同步
+                        ↓ Mac 主动增量拉取
+本机手动链接 ───→ 私有待审区 ←── 指定文件的引用
+                        ↓ 选择、核对、起草
+       workspace 保留原件     archive 保存确认的知识
+</code></pre>
+<ul>
+<li><strong>沿用现有服务。</strong> 在已规划的统一 Node 服务和既有应用端口内扩展只读候选接口。独立定时任务运行文章采集器，先使用专用 raw 目录。播客采集继续归 Taskbase。无需新增常驻 Web 服务、额外消息队列或向公网开放 Mac。服务器能力可在测试环境先验证。</li>
+<li><strong>Mac 离线时</strong>，Server 照常采公开来源。Mac 重新打开时从上一次成功位置续取，展示“采到何时”和“同步到何时”。服务器不可用仍可查旧资料、处理草稿。一个源只有一个定时采集方。</li>
+<li><strong>私有内容留在本机。</strong> 受限订阅、付费内容、工作文件、私人路径、阅读偏好和笔记默认不上传。网页收藏先记链接和一句原因，默认不抓全文。AI 可以按需辅助分类与对比，首版无需模型。</li>
+<li><strong>现有五层继续适用。</strong> S0 保存原件、来源清单、版本与私有状态。S1 核对身份、版本、权限与进度。S2 定义列批次、取详情和状态查询。S3 接入 RSS、播客、手动链接与文件引用。S4 展示今日更新、来源维护与待审。信息获取贯穿五层，目录标准保持 v1.0。</li>
+</ul>
+<h2>05　哪些内容进两套目录</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>长期去向</th>
+<th>什么时候进入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>订阅设置、检查结果、原始文章和修订</td>
+<td>采集端独立配置与 raw 历史，节目留节目库</td>
+<td>按许可和保留策略采集，不进入正式库</td>
+</tr>
+<tr>
+<td>未判定的下载文件和成套学习材料</td>
+<td>workspace/00-收件箱，明确学习用途后可整套归入 40-学习资料</td>
+<td>由用户决定归位。已有项目和 70-归档 保持原结构</td>
+</tr>
+<tr>
+<td>已读、忽略、稍后、选择版本、草稿、来源与 UUID 映射</td>
+<td>Mac 私有状态库、inbox、drafts，位于两个标准目录和同步范围外</td>
+<td>操作时记录。个人判断与草稿独立备份</td>
+</tr>
+<tr>
+<td>选中的文章、节目或报告</td>
+<td>archive/sources/首次入库年/标题.md</td>
+<td>核对来源、URL、章节或时间码、保留理由与权限，按 article、podcast、ai 等实际类型填写</td>
+</tr>
+<tr>
+<td>自己的方法、决定与阅读路线</td>
+<td>archive/notes、records、topics</td>
+<td>视需要单独提炼。正式库手动提交 Git，推送另行决定</td>
+</tr>
+</tbody>
+</table></div>
+<p>默认检索范围仍是授权的 workspace 和 archive。需要时打开「包含待审」查看尚未整理的线索，结果标明候选、来源和当前版本。撤销权限后停止返回对应内容。已导出的副本、备份和 Git 历史另行管理。</p>
+<h2>06　两周试点顺序</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>准备和交付</th>
+<th>验收后再扩大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1–2 天 · 单源</td>
+<td>确认小互的采集责任、可保存字段与试验目录。在隔离环境重放批次并验证服务器能否访问</td>
+<td>重放无重复。修订可追溯。失败、无更新和暂停分开显示</td>
+</tr>
+<tr>
+<td>第 3–5 天 · 远端续取</td>
+<td>Server 试跑单源，Mac 主动取回新版本。先用合成源验收停机和补拉，再切真实源</td>
+<td>模拟 Mac 离线 48 小时、跨页、断点和撤权。已提交批次无未解释缺失</td>
+</tr>
+<tr>
+<td>第 6–7 天 · 三方向</td>
+<td>扩到四个文章源和一个节目。试用今日五条与每周来源提案</td>
+<td>生成一次来源卡草稿，在副本验证成功或失败后状态。播客无自动下载</td>
+</tr>
+<tr>
+<td>第 8–14 天 · 评价</td>
+<td>记录筛选耗时和实际引用。演练一次新源发现、地址变更和暂停回退</td>
+<td>建议目标为多数日子五分钟内完成筛选，每周至少一条影响工作或笔记。没有收益先换源</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>先验收可靠性，再评估信息价值。</strong> 未授权写入、重复采纳和自动提交正式库均须为零。以已成功采到的批次对账，短 Feed 中已经消失的历史不保证补齐。任一阶段都可以停用新任务，保留此前记录并恢复原入口。</p>
+<p>本次交付覆盖方案、公开源试读、合成批次兼容性演练与离线交互。实际运行版本、服务器权限、采集责任、远端存储许可与保留周期尚未确认。未部署服务、启用订阅、修改现有配置或写入正式库。</p></article>
+<article id="tech" hidden><h1>Server 试点与技术交接</h1>
+<p>v0.1 · 2026-12-24 · <a href="#plan">返回方案</a> · <a href="sources.csv">检查清单</a></p>
+<h2>1　现有能力与建设范围</h2>
+<p>依据为个人工作空间 PW06、PW07、PW12–16、通用设计第 8–9 章、本机予栩阅读器 0.1.0 和持续更新开发副本的 ADR 0013。另见<a href="https://github.com/yueyao/yuxu-dynamic/blob/e6583bf0fa528ed68f63846e06712b40ad369df2/spec/continuous-research-plan.md">持续更新方案</a>与<a href="https://github.com/yueyao/yuxu-dynamic/blob/e6583bf0fa528ed68f63846e06712b40ad369df2/spec/mac-menubar-development-plan.md">菜单栏设计</a>。开发副本和试用包均不能证明线上已部署。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>复用项</th>
+<th>新增工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>feed-watch 0.1.0 的 RSS/Atom 解析、条件请求、初始限制、版本文件、批次状态</td>
+<td>Linux 定时任务、生产方交接、来源维护与暂停、发现候选、失败提示</td>
+</tr>
+<tr>
+<td>开发版 watch-index 只读 Git 提交、事务写候选与同步位置、隔离通用摄取</td>
+<td>对照线上实际版本。明确候选接口、只读授权、跨页快照、游标过期与重试</td>
+</tr>
+<tr>
+<td>Taskbase 节目订阅和单集身份</td>
+<td>由模块输出获准的节目与单集摘要。统一服务组合展示，禁止跨模块直接查私表</td>
+</tr>
+<tr>
+<td>T16 手动收藏、T17 单源采集、T18 修订与确认的设计</td>
+<td>对接私有状态库、来源卡草稿、撤销和验收。正式写入继续依赖原归档流程</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2　部署一台 Server 的最小做法</h2>
+<p>建议优先沿用现有统一服务的隔离测试实例，先检查 CPU、内存、磁盘、可用时区、网络与备份。缺少隔离环境时，可从 2 vCPU、4 GB、40 GB 持久盘的测试机起步。这是小规模纯文本试验的估算，尚未压测，不含音频、转写、模型和现有业务的容量。无需为试点评审先购置机器。</p>
+<ol>
+<li><strong>准备</strong>　记录当前服务版本、调度归属、采集基线、在用路径与最后一次成功提交。生产配置和试验环境分开，先做快照并在空目录试恢复。沿用统一服务的认证、HTTPS 和维护模式。试验数据不混入线上审核。</li>
+<li><strong>采集</strong>　用专用低权限用户、Python 3.10+、Git 和上海时区数据，运行现有 feed-watch 命令。systemd timer 建议每日 07:00 和 18:00 触发，单实例锁，错过后补一次。先在隔离专用 raw 仓库本地提交，关闭 push。现有工具按配置整批执行，首版所有活跃文章源共用时段。精细频率可后加。播客沿用原调度，初期只收节目元数据。</li>
+<li><strong>发布批次</strong>　文章生产方独占专用仓库内 watch/rss/。服务只读该仓库已完成的提交，按首次父提交链前进。先验证现有索引器支持专用根，若只支持既有 raw 根，增加独立读取适配并隔离进度，禁止把两个根混读。服务保持一个应用端口，候选表归知识模块管理。遵循已批准的单 SQLite 目标，先查部署现状，不因试点迁移线上库。</li>
+<li><strong>同步</strong>　Mac 只通过已认证 HTTPS 主动获取变化。同步凭证仅可读限定来源，可撤销。管理端负责审批、暂停与地址变更，和 Mac 只读凭证分离。完整库、用户偏好、Mac 路径和笔记不在请求中。</li>
+<li><strong>监控</strong>　每源记录计划、最后尝试、最后成功、最后新文、条目数与错误。批次另记录采集、索引、Mac 同步时间。计划后 90 分钟没有检查记录提示延迟。网络失败沿用 1 分钟、5 分钟两次重试。连续三轮失败进入待修复，保留上次资料。地址返回 404/410 或换域时复核。成功零新增照常记录，不因低频停更自动删源。</li>
+</ol>
+<p><strong>最小权限与容量。</strong> 定时任务只读已批准的公开 HTTPS 清单。限制目标与重定向、响应大小和超时，禁止访问本机、私网、云元数据地址和含凭据的 URL，拒绝异常证书。上线前补验采集器和出口策略。HTML 按不可信内容转为文本，默认不加载外部图片或执行内嵌指令。只允许存元数据的来源需先补采集前过滤，现版可能把正文写入 Git，未满足前保持禁用。试点建议保留 30 天可续取批次，授权更短者从严。Git 历史、备份和副本需单独制定清理办法，严格到期删除的材料不得进入永久 Git 历史。每日做一致性快照，监测 7 天增量再估容量，磁盘接近上限时暂停新采集并告警。</p>
+<h2>3　来源维护与同步约定</h2>
+<p>来源注册表存稳定 ID、名称、方向、原始和现用 URL、发现出处、采集责任、启用状态、保存字段、允许环境、复核日和变更历史。来源 URL 与启停由唯一生产配置生效。推荐理由、选择和价值反馈由本机维护。CSV 是评审输入，不能覆盖生产配置。审批后只输出目标采集器的变更差异。OPML 用于交换订阅地址，不能承载权限或入库状态。</p>
+<ul>
+<li><strong>订阅身份</strong>　来源使用稳定 source_id。文章键为 source_id 加条目键。feed-watch 的 event_id 优先 Atom ID 或 GUID，缺失才退回规范 URL。两者皆无时计入 invalid。URL 变化后只能根据上下文提示关联。不同来源保留各自身份。播客沿用节目和单集稳定 ID，不能按标题或音频地址重新编号。</li>
+<li><strong>版本身份</strong>　当前路径为 watch/rss/来源ID/条目哈希/修订哈希.md。上级目录标识一篇，文件名标识版本，版本由标题、有效 URL、内容类型和正文共同决定。阅读器 local_view 返回的 id 是整条路径摘要，文章修订后会变。body_hash 只校验正文。被忽略的旧修订重放保持忽略。已采纳文章收到修订时展示差异，原卡 UUID 不变。</li>
+<li><strong>完整性</strong>　首轮每个文章源只收近七天最多十条，缺日期按发现处理，初次未入选 ID 进入基线，后续不保证补齐。目录型历史回填单独计划。一个 Feed 内重复 event_id 当前只取第一条，碰到冲突应记录差异。曾出现过的版本再次出现时，当前工具会跳过，不能据此追踪回滚时间。首次发现、修订发现、发表、同步、正式入库日期分别存放。</li>
+<li><strong>批次状态</strong>　watch/rss/status.json 记录每个源的 ok、failed 或 paused，以及 added、revised、invalid。只看最新状态会漏掉中间更新。Mac 首次同步先选范围，之后按提交和页顺序续取。历史不连续时停止推进并标明缺口。</li>
+</ul>
+<h3>拟新增的只读协议</h3>
+<p>下表是设计约定，当前没有据此调用线上服务。每页限定一个只读快照，游标绑定授权范围与数据版本。不同提供方独立推进，节目库故障不阻塞文章。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>最小返回内容</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET /v1/intake/sources</td>
+<td>schema、来源、负责方、最近检查及成功时间、错误分类</td>
+<td>无权限隐藏，状态未知标明未知</td>
+</tr>
+<tr>
+<td>GET /v1/intake/changes?cursor=…&amp;limit=50</td>
+<td>snapshot、batch_id、每条的 source_id、item_key、revision、标题、内容范围、时间和下一游标</td>
+<td>空批次仍有检查结果。游标过期返回 410 和可回放起点，明确缺口，重新对账</td>
+</tr>
+<tr>
+<td>GET /v1/intake/items/{ref}/versions/{revision}</td>
+<td>仅获准的正文或摘要、原文定位、完整性摘要</td>
+<td>失效时保留可见定位。401/403 停止重试并撤销相关展示权限</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mac 先校验条目，将候选、来源版本映射和下一游标在同一事务落盘。部分页失败不推进，重试通过版本唯一键去重。处理失败的原始输入只在许可范围隔离，记录错误并重试。搜索索引可重建，已读、稍后、忽略、采纳、草稿和来源映射需独立备份。草稿保存失败或用户取消不改变候选状态，成功另存并核对目标后才登记 UUID。必要时用目标 UUID 和版本映射对账，避免中断后重复建卡。</p>
+<h2>4　切换、撤回与检查清单</h2>
+<ul>
+<li>[ ] 切换一个已有源前，记录最后成功批次和配置快照，排空任务、暂停该源的旧计划，核对独立发布目录。先演练移交获准的历史、基线和读取位置。不能迁移历史时标出缺口，用交叠样本对照。新生产方验收前不同时运行两个计划。</li>
+<li>[ ] 让 Mac 断开 48 小时，Server 继续收集。恢复后比较逐源批次和版本总数。翻页中断、同批重放、旧版忽略、新版到达、同文多源、撤权和过期游标分别复测。</li>
+<li>[ ] 试一次同域改址和一次跨域改址，检查原 ID、旧出处、配置版本和人工复核。新源连续两周未贡献价值仅给暂停建议。停用后历史可定位，撤权后不可再读。</li>
+<li>[ ] Server 异常时停计划，等在途提交结束，关闭试验索引，记录最后安全位置，恢复原入口和调度。先核对差异再恢复单一生产方。保留未知提交、未同步候选、笔记和用户修改。</li>
+<li>[ ] 在独立副本按 YX-S0-02 校验一张来源卡，检查出处、版本、权限与改动范围。分开验证入库、手动 Git 提交和推送，禁止把采集仓库提交当成知识入库。</li>
+</ul>
+<h2>5　此次实测与复查方法</h2>
+<p>对照本机发布包 SHA-256 清单后，在临时 Git 仓库用 feed-watch 0.1.0 的 collect、snapshot、detail 和固定输入测试。所有提交只发生在临时仓库，未使用实际订阅或生产数据。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>离线输入</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初次 12 条无日期样例，随后重放</td>
+<td>首批 10 条，第二批新增 0</td>
+</tr>
+<tr>
+<td>一篇改正文，另一篇新发布</td>
+<td>新增 1，修订 1。详情可找回两个版本</td>
+</tr>
+<tr>
+<td>模拟无变化，随后连接错误</td>
+<td>前者 ok 且 0 新增，后者 failed</td>
+</tr>
+<tr>
+<td>追加 21 条</td>
+<td>首页 20，次页 1，可按提交回读此前批次</td>
+</tr>
+</tbody>
+</table></div>
+<p>来源清单使用本机读取公开 Feed 的一次结果，统计能解析的唯一 ID，不保存文章正文和音频。只纳入已选 25 个候选，独立的地址探索不计入。full 仅指 Feed 提供了 content 字段，不能推断原文完整或授权转载。日期为空表示解析器没有可用发表时间。部分 Atom 提供 updated，不能直接当成 published。受 4 MiB 限制或响应格式异常的播客须使用节目库再测。检查记录不代表订阅已启用。</p>
+<p><strong>下一轮复查</strong>　从 sources.csv 选择一个来源，复核官网地址与使用许可。文章源可在可信的 feed-watch 0.1.0 目录用下方格式准备独立临时配置，只使用预览模式。该命令会联网读取公开订阅，不安排定时，不写真实 raw。播客使用节目目录单独核对。将成功时间、错误、字段变化和使用理由记到 review.csv，保留上次成功版本。</p>
+<pre><code class="language-json">{&quot;sources&quot;:[{&quot;id&quot;:&quot;xiaohu&quot;,&quot;url&quot;:&quot;https://xiaohu.ai/rss.xml&quot;,&quot;enabled&quot;:true}]}
+</code></pre>
+<pre><code class="language-sh">python3 watch.py --config /path/to/preview.json
+</code></pre></article>
+<section id="demo" hidden>
+<div class="hero"><div><small>离线演练　/　全部为合成数据</small><h1>一篇文章有了新版本</h1><p>先忽略一条，再重放批次。切换到修订版，核对原文后起草。</p></div></div>
+<div class="box"><div class="line"><strong>批次演练</strong><div class="actions"><button id="replay">重放当前批次</button><button id="rev">收到新版</button><button id="restart">重置</button></div></div><p id="report" role="status"></p></div>
+<div class="box">
+<div class="line"><span class="tag" id="state"></span><span class="sub">知识管理　/　示例刊物 · 第 12 期</span></div>
+<h2>移动笔记时，怎样保留图片链接？</h2>
+<p id="before"></p><p id="after"></p>
+<div class="actions"><button id="later">稍后</button><button id="ignore">忽略本版</button><button id="undo">恢复待审</button><button class="primary" id="keep">起草来源卡</button></div>
+<div id="draft" hidden><label for="reason">这条为什么值得保留？</label><textarea id="reason" rows="2" placeholder="补一句自己的使用理由"></textarea><div class="actions"><button id="download" class="primary">导出示例 Markdown</button><button id="cancel">收起</button></div><span class="sub" id="hint" role="status"></span></div>
+</div><p class="sub">演练只修改页面内存。导出草稿不等于已采纳。不会读取你的文件或连接服务器。</p>
+</section>
+<footer>予栩 · 离线评审　/　<a href="sources.csv" download>来源清单 CSV</a>　·　<a href="review.csv" download>每周维护表</a>　·　<a href="README.md">Markdown 方案</a></footer></main>
+<script>
+const rows=[{"id": "xiaohu", "group": "AI 工具与开发", "name": "小互 AI", "recommendation": "建议首批", "enabled": "false", "owner": "feed-watch", "url": "https://xiaohu.ai/rss.xml", "why": "从中文更新发现线索，保留前回到首发页", "discovery": "已有采集器", "checked_at": "2026-12-24T09:22:51+08:00", "parse_result": "ok", "unique_ids": "835", "latest_published": "2026-12-23T08:00:00+08:00", "feed_fields": "summary|title_only", "bytes": "598823", "note": ""}, {"id": "openai-news", "group": "AI 工具与开发", "name": "OpenAI News", "recommendation": "建议首批", "enabled": "false", "owner": "feed-watch", "url": "https://openai.com/news/rss.xml", "why": "产品发布、模型变更与技术报告", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:22:53+08:00", "parse_result": "ok", "unique_ids": "1489", "latest_published": "2026-12-23T08:00:00+08:00", "feed_fields": "summary|title_only", "bytes": "917993", "note": "唯一 ID 少于有链接记录数，检查同 ID 多版本。"}, {"id": "github-log", "group": "AI 工具与开发", "name": "GitHub Changelog", "recommendation": "建议首批", "enabled": "false", "owner": "feed-watch", "url": "https://github.blog/changelog/feed/", "why": "跟踪 API、工具和弃用公告", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:22:52+08:00", "parse_result": "ok", "unique_ids": "10", "latest_published": "2026-12-24T02:35:45+08:00", "feed_fields": "full", "bytes": "45298", "note": ""}, {"id": "obs-log", "group": "知识管理", "name": "Obsidian Changelog", "recommendation": "建议首批", "enabled": "false", "owner": "feed-watch", "url": "https://obsidian.md/changelog.xml", "why": "版本兼容、同步及编辑器变更", "discovery": "官网声明", "checked_at": "2026-12-24T09:22:53+08:00", "parse_result": "ok", "unique_ids": "514", "latest_published": "", "feed_fields": "full", "bytes": "1219868", "note": "发布日期未解析，按首次发现排序，旧条目单列。"}, {"id": "feng", "group": "中文播客", "name": "枫言枫语", "recommendation": "建议首批", "enabled": "false", "owner": "taskbase", "url": "https://justinyan.me/feed/podcast", "why": "开发者工具、知识工作流与产品访谈", "discovery": "Apple Podcasts 目录", "checked_at": "2026-12-24T09:30:54+08:00", "parse_result": "ok", "unique_ids": "180", "latest_published": "2026-12-13T04:24:40+08:00", "feed_fields": "full", "bytes": "1406520", "note": ""}, {"id": "arxiv-ai", "group": "AI 工具与开发", "name": "arXiv cs.AI", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://rss.arxiv.org/rss/cs.AI", "why": "只跟踪明确问题的预印本，标注未评审", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:23:52+08:00", "parse_result": "ok", "unique_ids": "492", "latest_published": "2026-12-23T13:00:00+08:00", "feed_fields": "summary", "bytes": "1065695", "note": "量大，先限定主题，预印本单列。"}, {"id": "cloudflare", "group": "AI 工具与开发", "name": "Cloudflare Blog", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://blog.cloudflare.com/rss/", "why": "基础设施故障复盘与运行经验", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:22:54+08:00", "parse_result": "ok", "unique_ids": "20", "latest_published": "2026-12-24T04:11:04+08:00", "feed_fields": "full", "bytes": "366862", "note": ""}, {"id": "github-blog", "group": "AI 工具与开发", "name": "GitHub Blog", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://github.blog/feed/", "why": "工程复盘与工作流实践", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:22:52+08:00", "parse_result": "ok", "unique_ids": "10", "latest_published": "2026-12-23T00:00:00+08:00", "feed_fields": "full", "bytes": "223060", "note": ""}, {"id": "google-research", "group": "AI 工具与开发", "name": "Google Research", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://research.google/blog/rss/", "why": "工程论文与研究原始出处", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:23:51+08:00", "parse_result": "ok", "unique_ids": "100", "latest_published": "2026-12-23T23:21:10+08:00", "feed_fields": "summary|title_only", "bytes": "78482", "note": ""}, {"id": "hf-blog", "group": "AI 工具与开发", "name": "Hugging Face Blog", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://huggingface.co/blog/feed.xml", "why": "模型、数据集与可复现实验", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:22:53+08:00", "parse_result": "ok", "unique_ids": "100", "latest_published": "2026-12-22T02:12:39+08:00", "feed_fields": "title_only", "bytes": "31414", "note": "仅标题，不生成观点摘要。"}, {"id": "ruanyifeng", "group": "AI 工具与开发", "name": "阮一峰的网络日志", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://www.ruanyifeng.com/blog/atom.xml", "why": "用科技爱好者周刊发现一手技术来源", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:24:06+08:00", "parse_result": "ok", "unique_ids": "3", "latest_published": "2026-12-18T08:12:18+08:00", "feed_fields": "full", "bytes": "71103", "note": ""}, {"id": "swyx", "group": "AI 工具与开发", "name": "Latent Space", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://www.latent.space/feed", "why": "工程深度访谈，按文章或节目分流", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:24:24+08:00", "parse_result": "ok", "unique_ids": "20", "latest_published": "2026-12-23T23:00:00+08:00", "feed_fields": "full", "bytes": "1087593", "note": "包含多种内容，避免和单集重复计入。"}, {"id": "ai-alchemy", "group": "中文播客", "name": "AI炼金术", "recommendation": "备选", "enabled": "false", "owner": "taskbase", "url": "https://www.ximalaya.com/album/74194808.xml", "why": "AI 产品与工具实测访谈", "discovery": "Apple Podcasts 目录", "checked_at": "2026-12-24T09:30:36+08:00", "parse_result": "ok", "unique_ids": "154", "latest_published": "2026-12-16T08:19:56+08:00", "feed_fields": "summary|title_only", "bytes": "2071099", "note": ""}, {"id": "kernel", "group": "中文播客", "name": "内核恐慌", "recommendation": "备选", "enabled": "false", "owner": "taskbase", "url": "https://pan.icu/feed", "why": "开发者观点与工具讨论", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:26:53+08:00", "parse_result": "ok", "unique_ids": "72", "latest_published": "2025-07-07T08:00:00+08:00", "feed_fields": "summary", "bytes": "277838", "note": "最新可识别单集较早，作为历史资料候选。"}, {"id": "pythonhunter", "group": "中文播客", "name": "捕蛇者说", "recommendation": "备选", "enabled": "false", "owner": "taskbase", "url": "https://pythonhunter.org/episodes/feed.xml", "why": "Python 实践和开发者访谈", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:26:45+08:00", "parse_result": "ok", "unique_ids": "67", "latest_published": "2026-06-16T05:43:19+08:00", "feed_fields": "full", "bytes": "717852", "note": "开发主题贴合，更新频率待观察。"}, {"id": "sv101", "group": "中文播客", "name": "硅谷101", "recommendation": "备选", "enabled": "false", "owner": "taskbase", "url": "https://feeds.fireside.fm/sv101/rss", "why": "AI 行业与技术趋势访谈", "discovery": "Apple Podcasts 目录", "checked_at": "2026-12-24T09:30:40+08:00", "parse_result": "ok", "unique_ids": "275", "latest_published": "2026-12-21T07:00:00+08:00", "feed_fields": "full", "bytes": "4059337", "note": "接近通用采集器 4 MiB 上限，交给播客模块复核。"}, {"id": "wenhua", "group": "中文播客", "name": "文化有限", "recommendation": "备选", "enabled": "false", "owner": "taskbase", "url": "https://s1.proxy.wavpub.com/weknownothing.xml", "why": "书籍讨论和主题阅读线索", "discovery": "项目播客来源表", "checked_at": "2026-12-24T09:26:42+08:00", "parse_result": "ok", "unique_ids": "374", "latest_published": "2026-12-22T07:00:00+08:00", "feed_fields": "summary|title_only", "bytes": "2070525", "note": ""}, {"id": "ness", "group": "知识管理", "name": "Ness Labs", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://nesslabs.com/feed", "why": "学习与个人实验方法", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:22:55+08:00", "parse_result": "ok", "unique_ids": "10", "latest_published": "2026-12-20T23:47:41+08:00", "feed_fields": "full", "bytes": "172528", "note": ""}, {"id": "obsidian", "group": "知识管理", "name": "Obsidian Blog", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://obsidian.md/feed.xml", "why": "开放格式、长期存档与链接实践", "discovery": "官网声明", "checked_at": "2026-12-24T09:23:49+08:00", "parse_result": "ok", "unique_ids": "43", "latest_published": "", "feed_fields": "full", "bytes": "209388", "note": "使用官网声明的 /feed.xml，旧地址 /blog/rss.xml 返回 404。发布日期未解析。"}, {"id": "sspai", "group": "知识管理", "name": "少数派", "recommendation": "备选", "enabled": "false", "owner": "feed-watch", "url": "https://sspai.com/feed", "why": "中文工具体验，作为实践线索", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:22:53+08:00", "parse_result": "ok", "unique_ids": "10", "latest_published": "2026-12-23T17:31:30+08:00", "feed_fields": "summary", "bytes": "5828", "note": ""}, {"id": "simon", "group": "AI 工具与开发", "name": "Simon Willison", "recommendation": "待复核", "enabled": "false", "owner": "feed-watch", "url": "https://simonwillison.net/atom/entries/", "why": "工具实测与使用限制", "discovery": "公开订阅地址试读", "checked_at": "2026-12-24T09:24:13+08:00", "parse_result": "failed", "unique_ids": "", "latest_published": "", "feed_fields": "", "bytes": "", "note": "两条 Atom 地址本次均解析不完整，换网络或时段复核。"}, {"id": "hardhacker", "group": "中文播客", "name": "硬地骇客", "recommendation": "待复核", "enabled": "false", "owner": "taskbase", "url": "https://feed.xyzfm.space/byhkljlbep9j", "why": "独立开发者、AI 工具实践", "discovery": "Apple Podcasts 目录", "checked_at": "2026-12-24T09:32:50+08:00", "parse_result": "failed", "unique_ids": "", "latest_published": "", "feed_fields": "", "bytes": "", "note": "响应未能解析为订阅 XML。核对栏目官网与网络环境。"}, {"id": "huzuohuyou", "group": "中文播客", "name": "忽左忽右", "recommendation": "待复核", "enabled": "false", "owner": "taskbase", "url": "https://feed.xyzfm.space/cv4bkgpuglwp", "why": "专题访谈，仅关注单集线索", "discovery": "项目播客来源表", "checked_at": "2026-12-24T09:22:55+08:00", "parse_result": "failed", "unique_ids": "", "latest_published": "", "feed_fields": "", "bytes": "", "note": "响应未能解析为订阅 XML。核对栏目官网与网络环境。"}, {"id": "shengdong", "group": "中文播客", "name": "声东击西", "recommendation": "待复核", "enabled": "false", "owner": "taskbase", "url": "https://feeds.fireside.fm/shengdongjixi/rss", "why": "栏目与单集元数据交给播客生产线", "discovery": "项目播客来源表", "checked_at": "2026-12-24T09:22:56+08:00", "parse_result": "failed", "unique_ids": "", "latest_published": "", "feed_fields": "", "bytes": "", "note": "超过通用采集器 4 MiB 上限，交给播客模块复核。"}, {"id": "zhixing", "group": "中文播客", "name": "知行小酒馆", "recommendation": "待复核", "enabled": "false", "owner": "taskbase", "url": "https://feed.xyzfm.space/j8yp8gxkmgqr", "why": "从单集发现案例，仅记录节目元数据", "discovery": "项目播客来源表", "checked_at": "2026-12-24T09:23:48+08:00", "parse_result": "failed", "unique_ids": "", "latest_published": "", "feed_fields": "", "bytes": "", "note": "响应未能解析为订阅 XML。核对栏目官网与网络环境。"}];
+const $=id=>document.getElementById(id);
+function show(){let tab=location.hash.slice(1);if(!['pool','plan','tech','demo'].includes(tab))tab='pool';document.querySelectorAll('main>section,main>article').forEach(e=>e.hidden=e.id!==tab);document.querySelectorAll('nav a').forEach(e=>e.classList.toggle('sel',e.hash==='#'+tab));window.scrollTo(0,0)}
+window.onhashchange=show;show()
+let picked
+function reset(){picked=new Set(rows.filter(r=>r.recommendation==='建议首批').map(r=>r.id));render()}
+function count(){let n=rows.filter(r=>picked.has(r.id)&&r.owner==='taskbase').length;$('selected').textContent='已选 '+picked.size+' 项　·　文章 '+(picked.size-n)+'　播客 '+n;$('save').disabled=!picked.size}
+function render(){
+let g=$('group').value,f=$('filter').value,q=$('search').value.trim().toLowerCase()
+let list=rows.filter(r=>(!g||r.group===g)&&(!f||(f==='已选'?picked.has(r.id):r.recommendation===f))&&[r.name,r.url,r.why].join(' ').toLowerCase().includes(q))
+$('total').textContent='显示 '+list.length+' / '+rows.length+' 项';$('cards').replaceChildren()
+for(let r of list){
+ let c=document.createElement('div'),ok=r.parse_result==='ok'
+ c.className='card'+(picked.has(r.id)?' pick':'')
+ c.innerHTML='<div class="line"><small></small><span class="tag"></span></div><h3></h3><p></p><div class="sub"></div><p class="note"></p><div class="end line"><a target="_blank" rel="noopener noreferrer">订阅地址 ↗</a><label></label></div>'
+ let el=s=>c.querySelector(s);el('small').textContent=r.group;el('.tag').textContent=r.recommendation;el('.tag').classList.toggle('warn',!ok)
+ el('h3').textContent=r.name;el('p').textContent=r.why
+ el('.sub').textContent=ok?r.unique_ids+' 条　·　'+(r.latest_published?'最近发表 '+r.latest_published.slice(0,10):'发布日期未知'):'本次解析未通过'
+ el('.note').textContent=r.note;el('a').href=r.url
+ if(ok){let b=document.createElement('input');b.type='checkbox';b.checked=picked.has(r.id);b.setAttribute('aria-label','选入 '+r.name);b.onchange=()=>{b.checked?picked.add(r.id):picked.delete(r.id);c.classList.toggle('pick',b.checked);if(f==='已选')render();count()};el('label').append(b,' 选入试用')}else el('label').textContent='暂缓'
+ $('cards').append(c)
+}
+if(!list.length)$('cards').textContent='没有匹配的来源，请换个关键词。'
+count()
+}
+function save(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('save').onclick=()=>save('信息源评审单.json',JSON.stringify({review_only:true,enabled:false,proposals:rows.filter(r=>picked.has(r.id))},null,2),'application/json')
+$('clear').onclick=()=>{for(const k of ['group','filter','search'])$(k).value='';render()}
+$('reset').onclick=()=>{$('clear').click();reset()};$('search').oninput=render;$('group').onchange=render;$('filter').onchange=render;reset()
+let v,states,ids,reasons
+function update(msg){$('report').textContent=msg;$('state').textContent='版本 '+v+'　·　'+states[v];$('before').textContent='第 1 版　移动笔记前，先复制同目录的图片。'+(v===2?'（此前'+states[1]+'）':'');$('after').textContent=v===2?'第 2 版　新增要求为保留图片目录的相对结构，在副本上逐个验证入链。':'';$('rev').disabled=v===2;$('draft').hidden=true;$('hint').textContent='';$('reason').value=reasons[v]||''}
+function init(){v=1;states=['','待审','待审'];ids={};reasons={};update('新增 1 条，已收到第 1 版。')}
+$('restart').onclick=init;init()
+$('replay').onclick=()=>update('新增 0 条，修订 0 条。相同版本沿用上次选择。')
+$('rev').onclick=()=>{v=2;update('修订 1 条。新版单独待审，旧状态已保留。')}
+for(const [k,s] of Object.entries({later:'稍后',ignore:'忽略',undo:'待审'}))$(k).onclick=()=>{states[v]=s;update('本次选择仅影响第 '+v+' 版。')}
+$('keep').onclick=()=>{$('draft').hidden=false;$('reason').focus()}
+$('cancel').onclick=()=>{$('draft').hidden=true}
+$('reason').oninput=()=>reasons[v]=$('reason').value
+$('download').onclick=()=>{
+let why=$('reason').value.trim()
+if(!why){$('hint').textContent='请先写一句保留理由。';return}
+let id=ids[v]??=crypto.randomUUID()
+let date=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'})
+let title='演练-移动笔记时保留图片链接'
+let md=['---','id: "'+id+'"','title: "'+title+'"','kind: source','created_at: "'+date+'"','source_type: article','origin: "合成示例刊物 第 12 期 第 '+v+' 版"','---','# '+title,'','仅供演练，未采集真实文章。','','## 保留理由','',why,'','## 原文定位与摘录','','示例刊物第 12 期，第 '+v+' 版，第 1 段。','',v===1?'移动笔记前，先复制同目录的图片。':'保留图片目录的相对结构，在副本上逐个验证入链。',''].join('\n')
+save(title+'.md',md,'text/markdown');$('hint').textContent='已请求下载示例草稿，正式库与候选状态均未改变。'
+}
+</script></html>
